@@ -1,0 +1,56 @@
+# QATP 任务单模板（YAML 形式；JSON Schema 见 schemas/task.schema.json）
+# 使用说明：复制本模板到项目任务记录位置，替换占位符；必填 17 字段不可缺省。
+protocol_version: "1.0.0"
+task_id: T-EXAMPLE-001
+project_id: PROJECT-EXAMPLE
+title: "示例任务：实现 X 功能"
+objective: "交付可验证的 X 功能，满足下列验收标准"
+owner: engineering-lead              # 唯一最终负责人（role_id 或 agent_id）
+assigned_agents:                     # 至少 1 项，必须引用有效 ID
+  - backend-engineer
+  - qa-engineer
+dependencies: []                     # 前置任务 task_id 列表
+allowed_scope:                       # 允许读写的路径/资源/环境
+  - src/feature-x/
+  - tests/feature-x/
+forbidden_scope:                     # 禁止触碰的范围
+  - production-env
+  - secrets/
+  - "*.lock"
+risk_level: LOW                      # LOW | MEDIUM | HIGH | CRITICAL
+acceptance_criteria:
+  - id: AC-1
+    description: "功能在正常输入下返回预期结果"
+    verification: "运行单元测试与集成测试：npm test（退出码 0）"
+  - id: AC-2
+    description: "异常输入返回明确错误且不泄露内部信息"
+    verification: "执行异常用例并记录命令与输出"
+deliverables:
+  - "src/feature-x 实现代码"
+  - "tests/feature-x 测试"
+  - "变更说明文档"
+approval_required: NONE              # NONE | CTO | CEO
+status: READY                        # 见 protocols/qatp.md 的 14 个状态
+created_at: "2026-12-24T10:00:00+08:00"
+updated_at: "2026-12-24T10:00:00+08:00"
+
+# ---- 可选扩展字段 ----
+priority: medium
+parent_task_id: null
+permission_level: L1                 # L1 | L2 | L3
+write_owners:
+  src/feature-x/: backend-engineer
+  tests/feature-x/: qa-engineer
+approvals: []
+evidence: []
+history:
+  - at: "2026-12-24T10:00:00+08:00"
+    from: null
+    to: BACKLOG
+    by: cto
+    reason: "任务创建"
+    evidence_refs: []
+tags: [example]
+environment: dev
+platform: workbuddy                  # workbuddy | trae | qoder（由平台适配填入）
+notes: ""

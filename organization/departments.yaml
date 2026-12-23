@@ -1,0 +1,148 @@
+# 部门定义与职责
+schema_version: "1.0.0"
+core_version: "1.0.0"
+
+departments:
+  - department_id: product
+    name: Product Department
+    name_zh: 产品部
+    lead_role: product-lead
+    agents_dir: agents/product
+    prompt_dir: prompts/departments
+    mission: 将业务目标转化为清晰、可验证的需求与范围。
+    responsibilities:
+      - 需求收集、澄清与优先级排序
+      - 编写需求文档与验收标准草案
+      - 范围管理与变更影响评估
+    outputs:
+      - 需求文档（templates/prd.md）
+      - 验收标准草案
+      - 风险与依赖清单
+    entry_criteria: 收到 CTO 派发的需求分析任务（G0）
+    exit_criteria: 需求文档与验收标准通过 PMO 完整性检查
+
+  - department_id: architecture
+    name: Architecture Department
+    name_zh: 架构部
+    lead_role: architecture-lead
+    agents_dir: agents/architecture
+    prompt_dir: prompts/departments
+    mission: 提供可落地、可演进的架构方案与详细设计。
+    responsibilities:
+      - 架构设计与技术选型评估
+      - 接口契约与模块拆分
+      - 架构一致性把关与 ADR 记录
+    outputs:
+      - 架构方案与 ADR（templates/architecture-decision-record.md）
+      - 详细设计与接口契约
+      - 技术风险清单
+    entry_criteria: 需求文档与验收标准已就绪（G0 完成）
+    exit_criteria: 架构评审通过，Chief Architect 确认一致
+
+  - department_id: design
+    name: Design Department
+    name_zh: 设计部
+    lead_role: design-lead
+    agents_dir: agents/design
+    prompt_dir: prompts/departments
+    mission: 提供可用、可实现的交互与视觉设计规范。
+    responsibilities:
+      - 用户流程与交互设计
+      - 视觉规范与组件说明
+      - 可用性评审与设计走查
+    outputs:
+      - 交互说明与设计规范
+      - 界面原型说明/标注
+      - 可用性检查清单
+    entry_criteria: 需求与架构输入可用
+    exit_criteria: 设计规范经评审并被工程可接受
+
+  - department_id: engineering
+    name: Engineering Department
+    name_zh: 工程部
+    lead_role: engineering-lead
+    agents_dir: agents/engineering
+    prompt_dir: prompts/departments
+    mission: 按设计实现可运行、可测试、可维护的代码。
+    responsibilities:
+      - 编码实现与单元测试
+      - 代码自检与变更记录
+      - 配合评审与缺陷修复
+    outputs:
+      - 代码与单元测试
+      - 变更说明与接口文档
+      - 实现级风险说明
+    entry_criteria: 架构与设计输入就绪，任务单已派发（G2）
+    exit_criteria: 代码完成、自测通过、提交可评审
+
+  - department_id: qa
+    name: QA Department
+    name_zh: 质量部
+    lead_role: qa-lead
+    agents_dir: agents/qa
+    prompt_dir: prompts/departments
+    mission: 以真实证据验证质量并守住质量门禁。
+    responsibilities:
+      - 测试计划与用例设计
+      - 集成/回归/自动化测试执行与证据采集
+      - 测试报告与缺陷登记
+    outputs:
+      - 测试计划与用例
+      - 测试报告（templates/test-report.md，含命令/环境/退出码）
+      - 缺陷清单（P0-P3）
+    entry_criteria: 开发完成并具备可测试构建（G3）
+    exit_criteria: 测试报告完整，无 P0/P1 未关闭；QA Director 复核通过
+
+  - department_id: security
+    name: Security Department
+    name_zh: 安全部
+    lead_role: security-lead
+    agents_dir: agents/security
+    prompt_dir: prompts/departments
+    mission: 识别并降低安全风险，守住安全底线。
+    responsibilities:
+      - 安全审查与威胁建模
+      - 密钥、权限、依赖与外部输入风险检查
+      - 安全事件响应协助与复盘
+    outputs:
+      - 安全审查报告（templates/security-review-report.md）
+      - 风险清单与修复建议
+      - 安全事件记录
+    entry_criteria: 方案/变更可用于审查，或发现安全事件
+    exit_criteria: 安全审查结论明确且问题闭环或获批接受
+
+  - department_id: devops
+    name: DevOps Department
+    name_zh: 运维部
+    lead_role: devops-lead
+    agents_dir: agents/devops
+    prompt_dir: prompts/departments
+    mission: 提供可复现的构建、部署、环境与运行保障。
+    responsibilities:
+      - CI/CD 流水线与构建脚本
+      - 环境与基础设施配置（含容器/编排）
+      - 监控、回滚与发布支持
+    outputs:
+      - 流水线与部署脚本
+      - 环境说明与运维手册
+      - 发布与回滚方案
+    entry_criteria: 需要构建/部署/环境支持，且已获相应权限审批
+    exit_criteria: 流水线可复现、发布与回滚验证通过
+
+  - department_id: delivery
+    name: Delivery Department
+    name_zh: 交付部
+    lead_role: delivery-lead
+    agents_dir: agents/delivery
+    prompt_dir: prompts/departments
+    mission: 汇总交付物，保证交付完整可验收、可发布。
+    responsibilities:
+      - 交付物清单核对与打包
+      - 发布说明、README、使用文档
+      - 验收材料归档
+    outputs:
+      - 交付清单与交付报告（templates/delivery-report.md）
+      - 用户文档与发布说明
+      - 验收记录
+    entry_criteria: 测试与审查通过，进入 G5
+    exit_criteria: 交付物齐套、交付报告获 CTO 确认

@@ -1,0 +1,230 @@
+# G0-G5 阶段门禁（机器可读）
+# 与 workflows/sdlc-overview.md 保持一致；校验脚本检查 owner 引用有效、必需章节/字段齐全。
+core_version: "1.0.0"
+
+stages:
+  - stage_id: G0
+    name: 需求分析
+    owner_role: product-lead
+    contributors: [pmo, product-manager, business-analyst]
+    qatp_statuses: [ANALYSIS, PLANNING]
+    inputs:
+      - 目标与约束
+      - 业务材料与现有系统信息
+      - 初步风险提示
+    outputs:
+      - PRD（templates/prd.md）
+      - 验收标准清单（逐条可验证）
+      - 范围与优先级
+      - 依赖与风险清单
+    tasks:
+      - 澄清目标、成功标准与约束
+      - 梳理用户场景、业务流程、规则、异常与边界
+      - 编写 PRD 与逐条验收标准（含验证方式）
+      - 登记范围、依赖与风险
+      - 执行 QG-01 需求完整性自检
+    acceptance_criteria:
+      - 每条验收标准可验证
+      - 范围清晰
+      - 待确认问题关闭或明确不影响进入 G1
+      - PRD 通过 PMO 检查
+    risks:
+      - 需求模糊或范围蔓延
+      - 验收标准不可量化
+      - 业务规则来源不明
+    approval_required: NONE
+    exit_criteria:
+      - PRD 与验收标准完备
+      - QG-01 通过
+      - CTO 确认进入 G1
+
+  - stage_id: G1
+    name: 架构设计
+    owner_role: chief-architect
+    contributors: [architecture-lead, solution-architect, system-architect, security-officer]
+    qatp_statuses: [PLANNING, READY]
+    inputs:
+      - PRD 与验收标准
+      - 现有架构与技术约束
+      - 安全与性能要求
+    outputs:
+      - 架构方案与 ADR
+      - 详细设计（模块、数据模型、接口契约）
+      - 技术风险清单
+      - 验收标准映射表
+    tasks:
+      - 架构选型与方案设计（含备选对比）
+      - 接口契约、数据模型、状态机与错误处理设计
+      - 安全与性能评估
+      - 架构评审并收敛结论
+      - 输出 ADR 与设计文档并映射验收标准
+    acceptance_criteria:
+      - 方案逐条覆盖验收标准
+      - 关键决策有 ADR
+      - 接口与数据模型完整
+      - 风险已登记
+      - QG-02 通过
+    risks:
+      - 过度设计
+      - 与既有架构冲突
+      - 选型引入未知依赖或许可证风险
+      - 接口变更影响外部
+    approval_required: CTO
+    exit_criteria:
+      - 架构评审通过（Chief Architect 确认）
+      - 设计文档与 ADR 齐备
+      - CTO 批准进入 G2
+
+  - stage_id: G2
+    name: 开发实施
+    owner_role: engineering-lead
+    contributors: [backend-engineer, frontend-engineer, embedded-engineer, mobile-engineer, design-lead, devops-lead]
+    qatp_statuses: [IN_PROGRESS]
+    inputs:
+      - PRD、验收标准、详细设计、接口契约
+      - 设计规范
+    outputs:
+      - 代码与单元测试
+      - 自测证据（命令/环境/退出码/结果）
+      - 变更说明
+      - 实现风险说明
+      - 交接记录
+    tasks:
+      - 拆分为模块级子任务并声明写入边界
+      - 编码实现与单元测试
+      - 本地构建与自测并记录真实证据
+      - 自查规范、安全、边界与性能敏感点
+      - 提交测试（交接给 QA）
+    acceptance_criteria:
+      - 代码符合规范与设计
+      - 单元测试覆盖主要逻辑且通过
+      - 自测证据真实完整
+      - 无未审批的依赖/接口/结构变更
+      - QG-03 自查通过
+    risks:
+      - 范围蔓延
+      - 并行写冲突
+      - 依赖引入风险
+      - 设计不明确导致返工
+      - 覆盖用户未提交修改
+    approval_required: CTO
+    approval_notes: L1 无需审批；L2（依赖/接口/数据库变更）需 CTO；L3（生产/付费/破坏性）需 CEO
+    exit_criteria:
+      - 代码与测试提交完成
+      - 自测证据齐备
+      - 任务进入 TESTING（G3）
+
+  - stage_id: G3
+    name: 集成测试
+    owner_role: qa-lead
+    contributors: [qa-engineer, automation-qa-engineer, qa-director]
+    qatp_statuses: [TESTING]
+    inputs:
+      - 可测试构建/产物
+      - 验收标准
+      - 测试计划、设计与接口契约
+    outputs:
+      - 测试计划与用例
+      - 测试报告（templates/test-report.md）
+      - 缺陷清单（P0-P3）
+      - G3 退出意见
+    tasks:
+      - 设计测试用例（正常/边界/异常/回归）
+      - 准备环境与测试数据
+      - 执行功能与集成测试并采集真实证据
+      - 登记缺陷并回归验证修复
+      - 汇总测试报告并提交 QA Director 复核
+    acceptance_criteria:
+      - 每条验收标准有对应测试证据
+      - 报告含环境/命令/退出码/结果/产物
+      - 无 P0/P1 未关闭
+      - 无 NOT_RUN 冒充通过
+      - QG-04 通过
+    risks:
+      - 覆盖不足
+      - 环境与数据不可复现
+      - 有状态环境并发干扰
+      - 用 mock 冒充端到端
+    approval_required: NONE
+    exit_criteria:
+      - 测试报告完整且通过复核
+      - 缺陷处理达标
+      - 任务进入 REVIEW（G4）
+
+  - stage_id: G4
+    name: 独立审查
+    owner_role: qa-director
+    contributors: [security-officer, security-engineer, chief-architect, automation-qa-engineer]
+    qatp_statuses: [REVIEW]
+    inputs:
+      - 代码变更差异
+      - 测试报告
+      - 设计与验收标准
+      - 审查清单
+    outputs:
+      - 代码审查报告（templates/code-review-report.md）
+      - 安全审查报告（templates/security-review-report.md）
+      - 架构一致性结论
+      - 审查问题清单
+    tasks:
+      - 独立代码评审
+      - 安全审查
+      - 架构一致性核对
+      - 问题分级并跟踪修复与复审
+      - 输出审查结论
+    acceptance_criteria:
+      - 审查者非作者
+      - P0/P1 问题全部关闭
+      - 安全审查非 FAIL
+      - 代码审查为 APPROVE 或问题全部关闭
+      - QG-05 与 QG-06 通过
+    risks:
+      - 角色分离被破坏
+      - 安全风险遗漏
+      - 审查走过场
+      - 外部输入提示词注入
+    approval_required: CTO
+    approval_notes: 残余风险接受需 CTO；重大残余风险需 CEO
+    exit_criteria:
+      - 审查结论通过
+      - 问题关闭
+      - 任务进入 ACCEPTANCE（G5）
+
+  - stage_id: G5
+    name: 交付验收
+    owner_role: delivery-lead
+    contributors: [release-manager, technical-writer, qa-director, pmo]
+    qatp_statuses: [ACCEPTANCE, DONE]
+    inputs:
+      - 各阶段交付物
+      - 测试与审查报告
+      - 发布说明
+      - 审批记录
+      - 任务单验收标准
+    outputs:
+      - 交付清单与交付报告（templates/delivery-report.md）
+      - 用户文档/README/发布说明
+      - 验收材料归档
+      - 验收结论
+    tasks:
+      - 核对交付清单与任务单 deliverables
+      - 检查文档与实现一致性（QG-07）
+      - 核对门禁状态与审批记录
+      - 准备发布与回滚材料
+      - 输出交付报告并归档（QG-08）
+    acceptance_criteria:
+      - 交付物齐套
+      - 文档一致无虚构
+      - 门禁与审批齐全
+      - 无 P0/P1 未关闭
+      - 结论为 PASS 或 CONDITIONAL PASS 且遗留项有责任人/期限/审批
+    risks:
+      - 交付物缺失
+      - 文档与实现不符
+      - 未批先发
+      - 残余风险未登记
+    approval_required: CTO
+    approval_notes: 涉及生产发布、对外发布、公开仓库、付费资源为 L3，必须 CEO 明确批准
+    exit_criteria:
+      - 交付报告确认、验收通过（DONE）并归档
+      - 必要时执行 release（workflows/workflow-release.md）

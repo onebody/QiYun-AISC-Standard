@@ -1,0 +1,39 @@
+# WorkBuddy 平台管理角色配置（仅引用 CORE，不修改角色边界）
+platform_id: workbuddy
+core_version: "1.0.0"
+adapter_version: "1.0.0"
+instance_naming: "workbuddy-{{project_id}}-<agent_id>"
+notes: "常驻管理角色全局唯一、按需例调用；复用不重建。"
+
+roles:
+  - agent_id: cto
+    core_ref: agents/management/cto.yaml
+    prompt_ref: prompts/master/cto-master-prompt.md
+    init_prompt_ref: platforms/workbuddy/cto-init-prompt.md
+    instance_name: "workbuddy-{{project_id}}-cto"
+    platform_notes: "CEO 唯一沟通入口；平台内的创建/调用方式为 TO_VERIFY，由操作员按 init-guide 确认。"
+    status: TO_VERIFY
+  - agent_id: pmo
+    core_ref: agents/management/pmo.yaml
+    prompt_ref: prompts/departments/pmo.md
+    instance_name: "workbuddy-{{project_id}}-pmo"
+    platform_notes: "台账落盘位置需平台确认（TO_VERIFY）；默认使用项目仓库 .qiyun/ 目录。"
+    status: TO_VERIFY
+  - agent_id: chief-architect
+    core_ref: agents/management/chief-architect.yaml
+    prompt_ref: prompts/departments/chief-architect.md
+    instance_name: "workbuddy-{{project_id}}-chief-architect"
+    platform_notes: "需可读写架构文档；工具权限为只读代码 + 文档写入。"
+    status: TO_VERIFY
+  - agent_id: qa-director
+    core_ref: agents/management/qa-director.yaml
+    prompt_ref: prompts/departments/qa-director.md
+    instance_name: "workbuddy-{{project_id}}-qa-director"
+    platform_notes: "需能运行/读取测试证据；不授予被测代码写入权。"
+    status: TO_VERIFY
+  - agent_id: security-officer
+    core_ref: agents/management/security-officer.yaml
+    prompt_ref: prompts/departments/security-officer.md
+    instance_name: "workbuddy-{{project_id}}-security-officer"
+    platform_notes: "禁止授予密钥文件内容读取权限；仅允许检查存在与引用。"
+    status: TO_VERIFY

@@ -1,0 +1,21 @@
+{
+  "approval_id": "APR-T-PROJ-001-001",
+  "protocol_version": "1.0.0",
+  "task_id": "T-PROJ-001",
+  "requested_by": "backend-engineer",
+  "requested_at": "2026-12-24T09:40:00+08:00",
+  "permission_level": "L2",
+  "risk_level": "MEDIUM",
+  "action": "新增依赖库 example-http 并更新依赖清单",
+  "scope": ["backend/requirements.txt", "backend/requirements.lock"],
+  "impact": "构建依赖变化；已确认许可证为 MIT 且无已知高危公告",
+  "environment": "dev",
+  "rollback_plan": ["回退 requirements.txt 与 requirements.lock 到上一提交", "重建环境并运行测试确认恢复"],
+  "rollback_verified": true,
+  "evidence_refs": ["ADR-002", "TR-T-PROJ-001-1"],
+  "conditions": [],
+  "reviewed_by": "cto",
+  "decision": "APPROVED",
+  "decided_at": "2026-12-24T10:05:00+08:00",
+  "notes": "限定在 dev/staging 使用；生产发布需另行 L3 审批"
+}

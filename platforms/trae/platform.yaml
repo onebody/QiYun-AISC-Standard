@@ -1,0 +1,63 @@
+schema_version: "1.0.0"
+platform_id: trae
+display_name: Trae Code
+adapter_version: "1.0.0"
+core_version_required: ">=1.0.0 <2.0.0"
+core_version_tested: "1.0.0"
+status: ADAPTER_SPEC_READY
+sync_channel: released-tag-only
+initialized: false
+last_updated: "2026-12-24"
+required_files:
+  - capabilities.md
+  - agent-config-guide.md
+  - cto-init-prompt.md
+  - management-roles.yaml
+  - specialist-roles.yaml
+  - project-rules.md
+  - tool-permissions.md
+  - skills-and-experts.md
+  - init-guide.md
+  - update-guide.md
+  - acceptance-test.md
+capabilities:
+  - id: agent-instances
+    name: Agent 实例/角色创建
+    status: TO_VERIFY
+    notes: 不假设 Trae Code 的 Agent 创建入口与配置格式（不同版本可能不同）；需平台内确认。
+    verification_method: 在 Trae Code 中按 init-guide 第 3 步尝试创建 CTO 角色并记录实际入口、字段与结果。
+  - id: rules-files
+    name: 项目规则文件机制（如 AGENTS.md / 规则目录）
+    status: TO_VERIFY
+    notes: 规则文件名、路径、语法与作用域以平台当前版本为准；本仓库不虚构其格式。
+    verification_method: 在测试项目中放置规则文本并观察是否被平台加载生效，记录文件路径与现象。
+  - id: tool-permissions
+    name: 工具/命令/终端权限控制
+    status: TO_VERIFY
+    notes: 是否支持目录白名单、命令白名单、自动运行确认待确认。
+    verification_method: 检查平台设置中的终端命令权限与自动执行选项并记录可用粒度。
+  - id: skills-experts
+    name: Skills / 专家模式
+    status: TO_VERIFY
+    notes: 是否存在可复用技能/专家配置及其导入方式待确认。
+    verification_method: 在平台中定位 Skills/专家模式入口并记录其能力与限制。
+  - id: workspace-isolation
+    name: 工作区/分支/多任务隔离
+    status: TO_VERIFY
+    notes: 是否支持独立工作区、并行任务是否共享终端与文件待确认。
+    verification_method: 尝试并行两个任务修改不同目录，确认互不干扰且无共享终端冲突。
+  - id: task-persistence
+    name: 任务记录持久化位置
+    status: TO_VERIFY
+    notes: 平台任务/会话记录是否可归档导出待确认；默认落盘到项目内 .qiyun/。
+    verification_method: 创建任务记录并确认重启后可检索、可导出。
+  - id: subagent-delegation
+    name: 多 Agent/子任务委派
+    status: TO_VERIFY
+    notes: 是否支持由 CTO 角色调用其他角色/子 Agent 待确认。
+    verification_method: 尝试从 CTO 实例委派一个专业角色任务并记录调用机制与限制。
+  - id: model-parameters
+    name: 模型与上下文配置
+    status: TO_VERIFY
+    notes: 模型选择、上下文长度、并行限制待确认。
+    verification_method: 查看平台模型设置并记录可选参数，评估对任务拆分的影响。

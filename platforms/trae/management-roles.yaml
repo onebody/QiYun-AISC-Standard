@@ -1,0 +1,39 @@
+# Trae Code 平台管理角色配置（仅引用 CORE，不修改角色边界）
+platform_id: trae
+core_version: "1.0.0"
+adapter_version: "1.0.0"
+instance_naming: "trae-{{project_id}}-<agent_id>"
+notes: "常驻管理角色全局唯一、按需调用；复用不重建。"
+
+roles:
+  - agent_id: cto
+    core_ref: agents/management/cto.yaml
+    prompt_ref: prompts/master/cto-master-prompt.md
+    init_prompt_ref: platforms/trae/cto-init-prompt.md
+    instance_name: "trae-{{project_id}}-cto"
+    platform_notes: "CEO 唯一沟通入口；Trae Code 的 Agent 创建入口为 TO_VERIFY，需操作员确认。"
+    status: TO_VERIFY
+  - agent_id: pmo
+    core_ref: agents/management/pmo.yaml
+    prompt_ref: prompts/departments/pmo.md
+    instance_name: "trae-{{project_id}}-pmo"
+    platform_notes: "台账默认落盘 .qiyun/（TO_VERIFY）；PMO 不授予代码写入权。"
+    status: TO_VERIFY
+  - agent_id: chief-architect
+    core_ref: agents/management/chief-architect.yaml
+    prompt_ref: prompts/departments/chief-architect.md
+    instance_name: "trae-{{project_id}}-chief-architect"
+    platform_notes: "只读代码 + 文档写入；不授予终端破坏性命令权限。"
+    status: TO_VERIFY
+  - agent_id: qa-director
+    core_ref: agents/management/qa-director.yaml
+    prompt_ref: prompts/departments/qa-director.md
+    instance_name: "trae-{{project_id}}-qa-director"
+    platform_notes: "允许运行测试与读取证据；不授予被测实现写入权。"
+    status: TO_VERIFY
+  - agent_id: security-officer
+    core_ref: agents/management/security-officer.yaml
+    prompt_ref: prompts/departments/security-officer.md
+    instance_name: "trae-{{project_id}}-security-officer"
+    platform_notes: "禁止读取密钥文件内容；仅允许只读检查与扫描结果确认。"
+    status: TO_VERIFY

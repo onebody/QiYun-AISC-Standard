@@ -1,0 +1,44 @@
+# 新 Agent 定义模板
+# 符合 schemas/agent.schema.json；复制到 agents/<category>/<agent_id>.yaml 并填写。
+# 创建前必须完成 DISCOVER/REUSE 评估并在 CHANGELOG 记录。
+schema_version: "1.0.0"
+agent_id: example-role                  # 全局唯一，必须与文件名一致
+title: "示例角色标题"
+role: example-role                      # 与 agent_id 一致
+type: specialist                        # management | specialist
+category: engineering                   # management|product|architecture|design|engineering|qa|security|devops|delivery
+department: engineering                 # management 角色填 null
+status: active                          # active | archived | proposed
+version: "1.0.0"
+reuse_policy: global                    # global | project
+mission: "一句话使命"
+responsibilities:
+  - "职责 1"
+  - "职责 2"
+capability_domains:
+  - backend
+  - "自定义能力域"
+tech_stack_tags:
+  - python
+  - database
+inputs:
+  - "输入说明"
+outputs:
+  - "输出说明"
+boundaries:
+  allowed:
+    - "允许的动作"
+  forbidden:
+    - "禁止的动作"
+collaboration:
+  reports_to: engineering-lead
+  delegates_to: []
+  reviews_with:
+    - qa-engineer
+handoff:
+  to:
+    - qa-lead
+  required_record: templates/handoff-note.md
+escalation_rule: "何时停止并升级、升级给谁"
+prompt_ref: prompts/specialists/example-role.md   # 必须指向存在的提示词文件
+org_ref: organization/roles.yaml

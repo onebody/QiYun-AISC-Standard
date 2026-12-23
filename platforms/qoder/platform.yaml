@@ -1,0 +1,63 @@
+schema_version: "1.0.0"
+platform_id: qoder
+display_name: Qoder
+adapter_version: "1.0.0"
+core_version_required: ">=1.0.0 <2.0.0"
+core_version_tested: "1.0.0"
+status: ADAPTER_SPEC_READY
+sync_channel: released-tag-only
+initialized: false
+last_updated: "2026-12-24"
+required_files:
+  - capabilities.md
+  - agent-config-guide.md
+  - cto-init-prompt.md
+  - management-roles.yaml
+  - specialist-roles.yaml
+  - project-rules.md
+  - tool-permissions.md
+  - skills-and-experts.md
+  - init-guide.md
+  - update-guide.md
+  - acceptance-test.md
+capabilities:
+  - id: agent-instances
+    name: Agent 实例/角色创建
+    status: TO_VERIFY
+    notes: 不假设 Qoder 的 Agent/角色创建入口、配置格式与存放位置；需平台内确认。
+    verification_method: 按 init-guide 第 3 步在 Qoder 中尝试创建 CTO 角色并记录入口、字段与结果。
+  - id: rules-files
+    name: 项目规则文件机制
+    status: TO_VERIFY
+    notes: 规则文件路径、格式与生效范围以 Qoder 当前版本为准，本仓库不虚构。
+    verification_method: 在测试项目放置规则文本并观察是否生效，记录文件名、路径与现象。
+  - id: tool-permissions
+    name: 工具/命令权限控制
+    status: TO_VERIFY
+    notes: 是否支持命令白名单、自动执行确认、写入目录限制待确认。
+    verification_method: 检查平台设置中命令执行与文件访问权限的可配置项并记录。
+  - id: skills-experts
+    name: Skills / 专家模式
+    status: TO_VERIFY
+    notes: 是否存在技能包或专家模式及导入方式待确认。
+    verification_method: 在平台中查找相关入口并记录能力与限制。
+  - id: workspace-isolation
+    name: 工作区/分支隔离
+    status: TO_VERIFY
+    notes: 并行任务隔离与多会话共享工作区的行为待确认。
+    verification_method: 尝试并行两个任务修改不同目录并确认互不干扰。
+  - id: task-persistence
+    name: 任务记录持久化位置
+    status: TO_VERIFY
+    notes: 平台任务/会话记录能否归档导出待确认；默认落盘项目内 .qiyun/。
+    verification_method: 创建任务记录并确认可检索、可导出。
+  - id: subagent-delegation
+    name: 多 Agent/子任务委派
+    status: TO_VERIFY
+    notes: 是否支持由 CTO 调用其他角色待确认。
+    verification_method: 尝试从 CTO 实例委派专业角色任务并记录调用方式。
+  - id: model-parameters
+    name: 模型与上下文配置
+    status: TO_VERIFY
+    notes: 模型选择、上下文长度与并发限制待确认。
+    verification_method: 查看平台模型设置并记录参数，评估对任务拆分的影响。

@@ -1,0 +1,219 @@
+# QATP 任务状态机定义（机器可读）
+# 与 protocols/qatp.md 第 4 节及 schemas/task.schema.json 的 status 枚举保持一致。
+# 校验脚本会核对三处状态集合一致、迁移目标合法、职责引用有效。
+protocol_version: "1.0.0"
+core_version: "1.0.0"
+
+terminal_states:
+  - DONE
+  - CANCELLED
+
+states:
+  BACKLOG:
+    name_zh: 待办
+    responsible: cto
+    entry_criteria:
+      - 任务已登记到待办池
+      - 尚未开始分析
+    exit_criteria:
+      - CTO 决定进入分析，或直接取消
+    allowed_next:
+      - ANALYSIS
+      - CANCELLED
+
+  ANALYSIS:
+    name_zh: 分析中
+    responsible: pmo
+    entry_criteria:
+      - 任务处于 BACKLOG 且已获准进入分析
+      - 已开始收集需求、范围与约束
+    exit_criteria:
+      - 需求、范围与验收标准草案完成，可进入规划
+    allowed_next:
+      - PLANNING
+      - BLOCKED
+      - CANCELLED
+
+  PLANNING:
+    name_zh: 规划中
+    responsible: pmo
+    entry_criteria:
+      - 分析完成
+      - 已开始任务拆分、风险评估与资源匹配
+    exit_criteria:
+      - 17 个必填字段完整
+      - 风险评估与审批等级判定完成
+      - 依赖与写入边界明确
+    allowed_next:
+      - APPROVAL_REQUIRED
+      - READY
+      - BLOCKED
+      - CANCELLED
+
+  APPROVAL_REQUIRED:
+    name_zh: 待审批
+    responsible: cto
+    entry_criteria:
+      - 任务需要 L2 或 L3 审批
+      - 尚未获得对应审批决定
+    exit_criteria:
+      - 获得 CTO（L2）或 CEO（L3）明确批准（APPROVED / APPROVED_WITH_CONDITIONS）
+      - 被拒绝则转 BLOCKED 或 REWORK
+    allowed_next:
+      - READY
+      - BLOCKED
+      - CANCELLED
+
+  READY:
+    name_zh: 就绪
+    responsible: cto
+    entry_criteria:
+      - 任务单字段完整
+      - dependencies 全部为 DONE
+      - 审批（如需）已完成
+      - assigned_agents 已分配且无写入冲突
+    exit_criteria:
+      - 任务 owner 开始执行
+    allowed_next:
+      - IN_PROGRESS
+      - BLOCKED
+      - CANCELLED
+
+  IN_PROGRESS:
+    name_zh: 执行中
+    responsible: task_owner
+    entry_criteria:
+      - 执行开始，唯一 owner 已确认
+      - allowed_scope / forbidden_scope 已声明
+      - write_owners（如适用）无冲突
+    exit_criteria:
+      - 交付物完成
+      - 自测证据齐备（命令/环境/退出码/结果）
+      - 已提交测试（G2 -> G3）
+    allowed_next:
+      - TESTING
+      - BLOCKED
+      - FAILED
+      - CANCELLED
+
+  TESTING:
+    name_zh: 测试中
+    responsible: qa-director
+    entry_criteria:
+      - 开发交付完成并具备可测试构建
+      - 测试任务已派发（G3）
+      - 执行者与开发不同（GR-09）
+    exit_criteria:
+      - 测试报告完整（环境、命令、退出码、结果/产物）
+      - 无 P0/P1 未关闭
+      - 存在 NOT_RUN 项不得退出为通过
+    allowed_next:
+      - REVIEW
+      - REWORK
+      - BLOCKED
+      - FAILED
+      - CANCELLED
+
+  REVIEW:
+    name_zh: 独立审查中
+    responsible: qa-director
+    entry_criteria:
+      - 测试通过
+      - 审查任务已派发（G4，代码/安全/架构）
+      - 审查者非作者（GR-09）
+    exit_criteria:
+      - 审查结论 APPROVE 或问题全部关闭
+      - 安全审查结论非 FAIL
+    allowed_next:
+      - ACCEPTANCE
+      - REWORK
+      - BLOCKED
+      - FAILED
+      - CANCELLED
+
+  ACCEPTANCE:
+    name_zh: 交付验收中
+    responsible: qa-director
+    entry_criteria:
+      - 测试与审查通过
+      - 交付清单与证据齐备（G5）
+      - 审批记录齐全
+    exit_criteria:
+      - 验收结论为 PASS 或 CONDITIONAL PASS
+      - 残余项有负责人与期限并获审批
+    allowed_next:
+      - DONE
+      - REWORK
+      - BLOCKED
+      - FAILED
+      - CANCELLED
+
+  DONE:
+    name_zh: 已完成
+    responsible: cto
+    entry_criteria:
+      - 验收结论 PASS 或 CONDITIONAL PASS
+      - 交付物归档、证据齐备、审批齐全
+      - 版本/变更记录已更新
+    exit_criteria:
+      - 终态：关闭并归档记录
+    allowed_next: []
+
+  BLOCKED:
+    name_zh: 阻塞
+    responsible: cto
+    entry_criteria:
+      - 存在阻塞原因：依赖未满足、审批未获、环境不可用、超时（2 次无进展）、外部依赖、设备占用
+      - 阻塞原因与解除条件已记录
+    exit_criteria:
+      - 阻塞原因解除并记录
+      - 返回进入 BLOCKED 前的合法状态
+    allowed_next:
+      - ANALYSIS
+      - PLANNING
+      - APPROVAL_REQUIRED
+      - READY
+      - IN_PROGRESS
+      - TESTING
+      - REVIEW
+      - ACCEPTANCE
+      - REWORK
+      - CANCELLED
+
+  FAILED:
+    name_zh: 失败
+    responsible: cto
+    entry_criteria:
+      - 执行失败或验收失败且无法直接继续
+      - 失败原因与证据已记录
+    exit_criteria:
+      - CTO 决定返工或取消
+    allowed_next:
+      - REWORK
+      - CANCELLED
+
+  REWORK:
+    name_zh: 返工
+    responsible: cto
+    entry_criteria:
+      - 审查/测试/验收不通过
+      - 已列出未满足的验收项与责任人
+    exit_criteria:
+      - 返工完成并重新提交
+      - 返工次数已记录
+    allowed_next:
+      - IN_PROGRESS
+      - TESTING
+      - BLOCKED
+      - FAILED
+      - CANCELLED
+
+  CANCELLED:
+    name_zh: 已取消
+    responsible: cto
+    entry_criteria:
+      - 决定取消（CEO 指令、范围取消、不可行、超时放弃）
+      - 取消原因已记录
+    exit_criteria:
+      - 终态：关闭并归档记录
+    allowed_next: []

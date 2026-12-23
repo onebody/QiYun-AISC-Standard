@@ -1,0 +1,82 @@
+{
+  "protocol_version": "1.0.0",
+  "task_id": "T-PROJ-001",
+  "project_id": "PROJECT-EXAMPLE",
+  "title": "新增示例接口的健康检查端点",
+  "objective": "为示例服务新增 /healthz 健康检查端点并补充测试与文档",
+  "owner": "engineering-lead",
+  "assigned_agents": ["backend-engineer", "qa-engineer"],
+  "dependencies": [],
+  "allowed_scope": ["src/health/", "tests/health/", "docs/api.md"],
+  "forbidden_scope": ["production-env", "secrets/", "*.lock"],
+  "risk_level": "LOW",
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "description": "GET /healthz 返回 200 与 {\"status\":\"ok\"}",
+      "verification": "运行 pytest tests/health/ -q，退出码为 0"
+    },
+    {
+      "id": "AC-2",
+      "description": "未知路径返回 404 且不泄露内部信息",
+      "verification": "运行 pytest tests/health/test_errors.py，断言响应体不含堆栈"
+    }
+  ],
+  "deliverables": ["src/health 实现代码", "tests/health 测试", "docs/api.md 更新"],
+  "approval_required": "NONE",
+  "status": "IN_PROGRESS",
+  "created_at": "2026-12-24T09:00:00+08:00",
+  "updated_at": "2026-12-24T10:15:00+08:00",
+  "priority": "medium",
+  "permission_level": "L1",
+  "write_owners": {
+    "src/health/": "backend-engineer",
+    "tests/health/": "qa-engineer",
+    "docs/api.md": "backend-engineer"
+  },
+  "environment": "dev",
+  "platform": "workbuddy",
+  "tags": ["example", "feature"],
+  "history": [
+    {
+      "at": "2026-12-24T09:00:00+08:00",
+      "from": null,
+      "to": "BACKLOG",
+      "by": "cto",
+      "reason": "任务创建",
+      "evidence_refs": []
+    },
+    {
+      "at": "2026-12-24T09:05:00+08:00",
+      "from": "BACKLOG",
+      "to": "ANALYSIS",
+      "by": "pmo",
+      "reason": "开始需求与范围分析",
+      "evidence_refs": []
+    },
+    {
+      "at": "2026-12-24T09:10:00+08:00",
+      "from": "ANALYSIS",
+      "to": "PLANNING",
+      "by": "pmo",
+      "reason": "任务单字段与风险评估完成",
+      "evidence_refs": []
+    },
+    {
+      "at": "2026-12-24T09:15:00+08:00",
+      "from": "PLANNING",
+      "to": "READY",
+      "by": "cto",
+      "reason": "LOW 风险无需审批，已分配执行 Agent",
+      "evidence_refs": []
+    },
+    {
+      "at": "2026-12-24T09:20:00+08:00",
+      "from": "READY",
+      "to": "IN_PROGRESS",
+      "by": "engineering-lead",
+      "reason": "开始执行，写入边界已确认",
+      "evidence_refs": []
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qiyun-aisc-standard/schemas/manifest.schema.json",
+  "title": "QiYun-AISC-Standard Root Manifest",
+  "description": "仓库根 MANIFEST.json Schema：声明版本、目录、平台与文件清单（含 sha256）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "description",
+    "version",
+    "protocol_version",
+    "generated_at",
+    "layers",
+    "platforms",
+    "directories",
+    "file_count",
+    "files",
+    "changelog_ref",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "name": {
+      "type": "string",
+      "const": "QiYun-AISC-Standard"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "protocol_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["CORE", "PLATFORM", "LOCAL"]
+      },
+      "minItems": 3
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["workbuddy", "trae", "qoder"]
+      },
+      "minItems": 3
+    },
+    "directories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "purpose"],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "file_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "layer", "category"],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "layer": {
+            "type": "string",
+            "enum": ["CORE", "PLATFORM"]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "changelog_ref": {
+      "type": "string",
+      "const": "CHANGELOG.md"
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["script", "command"],
+      "properties": {
+        "script": {
+          "type": "string",
+          "const": "validation/validate.py"
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

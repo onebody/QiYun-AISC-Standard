@@ -1,0 +1,1100 @@
+{
+  "schema_version": "1.0.0",
+  "name": "QiYun-AISC-Standard",
+  "description": "QiYun AI Software Company 公共标准仓库（WorkBuddy / Trae Code / Qoder 的唯一公共标准源）",
+  "version": "1.0.0",
+  "protocol_version": "1.0.0",
+  "generated_at": "2026-12-24T00:00:00+08:00",
+  "layers": [
+    "CORE",
+    "PLATFORM",
+    "LOCAL"
+  ],
+  "platforms": [
+    "workbuddy",
+    "trae",
+    "qoder"
+  ],
+  "directories": [
+    {
+      "path": "governance",
+      "purpose": "治理体系：组织章程、治理规则、权限矩阵、审批、安全、Agent 生命周期、风险、变更控制"
+    },
+    {
+      "path": "standards",
+      "purpose": "工程标准：软件工程、质量门禁、提示词、版本、同步、上下文隔离、文档"
+    },
+    {
+      "path": "organization",
+      "purpose": "组织架构：架构图、角色目录、部门定义、动态编制政策"
+    },
+    {
+      "path": "agents",
+      "purpose": "Agent 定义：常驻管理角色、部门专业角色（YAML）、注册表与能力域目录"
+    },
+    {
+      "path": "prompts",
+      "purpose": "提示词：CTO 总控、常驻管理角色与部门负责人、专业角色"
+    },
+    {
+      "path": "protocols",
+      "purpose": "协议：QATP 完整协议、任务状态机、交接、报告与证据、升级"
+    },
+    {
+      "path": "workflows",
+      "purpose": "生命周期与工作流：G0-G5 总览、门禁、新项目/功能/Bug/重构/审计/测试/发布"
+    },
+    {
+      "path": "templates",
+      "purpose": "模板：任务、PRD、ADR、审批、交接、各类报告、Agent 定义、项目初始化"
+    },
+    {
+      "path": "schemas",
+      "purpose": "JSON Schema：任务、Agent、审批、测试报告、平台适配清单、仓库清单"
+    },
+    {
+      "path": "platforms",
+      "purpose": "三平台适配（workbuddy / trae / qoder）：能力、配置、提示词、角色、规则、权限、初始化/更新/验收"
+    },
+    {
+      "path": "examples",
+      "purpose": "合法示例文件与说明"
+    },
+    {
+      "path": "validation",
+      "purpose": "自动校验脚本、校验项说明、验收测试计划"
+    },
+    {
+      "path": "docs",
+      "purpose": "仓库说明：架构、目录、快速开始、Git/发布、术语表"
+    },
+    {
+      "path": "agents/management",
+      "purpose": "常驻管理角色定义"
+    },
+    {
+      "path": "agents/product",
+      "purpose": "产品部专业角色定义"
+    },
+    {
+      "path": "agents/architecture",
+      "purpose": "架构部专业角色定义"
+    },
+    {
+      "path": "agents/design",
+      "purpose": "设计部专业角色定义"
+    },
+    {
+      "path": "agents/engineering",
+      "purpose": "工程部专业角色定义"
+    },
+    {
+      "path": "agents/qa",
+      "purpose": "质量部专业角色定义"
+    },
+    {
+      "path": "agents/security",
+      "purpose": "安全部专业角色定义"
+    },
+    {
+      "path": "agents/devops",
+      "purpose": "运维部专业角色定义"
+    },
+    {
+      "path": "agents/delivery",
+      "purpose": "交付部专业角色定义"
+    },
+    {
+      "path": "prompts/master",
+      "purpose": "CTO 总控提示词"
+    },
+    {
+      "path": "prompts/departments",
+      "purpose": "常驻管理角色与部门负责人提示词"
+    },
+    {
+      "path": "prompts/specialists",
+      "purpose": "专业角色提示词"
+    },
+    {
+      "path": "platforms/workbuddy",
+      "purpose": "WorkBuddy 平台适配"
+    },
+    {
+      "path": "platforms/trae",
+      "purpose": "Trae Code 平台适配"
+    },
+    {
+      "path": "platforms/qoder",
+      "purpose": "Qoder 平台适配"
+    }
+  ],
+  "file_count": 160,
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "4357176af818b0f72e1fb5d55209489f2cb6d513742e9020483ccd13d4ba4d94",
+      "layer": "CORE",
+      "category": "root"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "4c4444edd98278da563833a34ee1624a99633899e69eed015d04889f5c48d011",
+      "layer": "CORE",
+      "category": "root"
+    },
+    {
+      "path": "README.md",
+      "sha256": "4f578102ce56da8a90843c8f564615c65f4f26c82eb8cbe071049ff08311010c",
+      "layer": "CORE",
+      "category": "root"
+    },
+    {
+      "path": "VERSION",
+      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+      "layer": "CORE",
+      "category": "root"
+    },
+    {
+      "path": "agents/README.md",
+      "sha256": "d07d5c1f553e9a6f46c713c676e2f8d429f995830e6245c73c49c2df57cbdace",
+      "layer": "CORE",
+      "category": "agents"
+    },
+    {
+      "path": "agents/architecture/solution-architect.yaml",
+      "sha256": "3819b7eb26dd9ea6d1a030ccc62f6d61056796715c50dfea9991bb4bc778e66a",
+      "layer": "CORE",
+      "category": "agents:architecture"
+    },
+    {
+      "path": "agents/architecture/system-architect.yaml",
+      "sha256": "9cfae527585aaaaf6a5adcf483ed1c864eda37d33c91710cbb14b0b3268b910a",
+      "layer": "CORE",
+      "category": "agents:architecture"
+    },
+    {
+      "path": "agents/delivery/release-manager.yaml",
+      "sha256": "ae2715adc1ca26b9b0a978e1081b289327abc8b6e4c7d379823e3576c761cc5c",
+      "layer": "CORE",
+      "category": "agents:delivery"
+    },
+    {
+      "path": "agents/delivery/technical-writer.yaml",
+      "sha256": "1bb192f688bc44663fb6e8aeb941d0c8807f9a2961b3b36a9350b620d9e29d3a",
+      "layer": "CORE",
+      "category": "agents:delivery"
+    },
+    {
+      "path": "agents/design/ux-designer.yaml",
+      "sha256": "bee3f9f0f16df894a8241107f66c1fdf1b63d8332dd30558c42d93e0bf1d935d",
+      "layer": "CORE",
+      "category": "agents:design"
+    },
+    {
+      "path": "agents/devops/devops-engineer.yaml",
+      "sha256": "9715af5093cdc3e8f7fbc2cbb8eaf5b0d8d5c94f44f7839b0d43fb275b9c551f",
+      "layer": "CORE",
+      "category": "agents:devops"
+    },
+    {
+      "path": "agents/devops/platform-engineer.yaml",
+      "sha256": "6ff5c3a3e99656b929c3687bf6795bceb99c1046da9f3b7f54fae4079b83c183",
+      "layer": "CORE",
+      "category": "agents:devops"
+    },
+    {
+      "path": "agents/engineering/backend-engineer.yaml",
+      "sha256": "3214bd50d9315070e07e132398b79dc4e9e3040cb511264f3d50e41ed712fb34",
+      "layer": "CORE",
+      "category": "agents:engineering"
+    },
+    {
+      "path": "agents/engineering/embedded-engineer.yaml",
+      "sha256": "d9514da39ccd3825bca5f3ed29f35f4c0c780ddd64eb8a4b264583da0dd1b5a8",
+      "layer": "CORE",
+      "category": "agents:engineering"
+    },
+    {
+      "path": "agents/engineering/frontend-engineer.yaml",
+      "sha256": "8c60876a650ce8041a4fdec66266a5f1658ccf20959fefd5fb7a9756aef19dbb",
+      "layer": "CORE",
+      "category": "agents:engineering"
+    },
+    {
+      "path": "agents/engineering/mobile-engineer.yaml",
+      "sha256": "baba5343d3ab9328e5d6d22c36bdb1ea7704055581bda8d60fe016b186d1763c",
+      "layer": "CORE",
+      "category": "agents:engineering"
+    },
+    {
+      "path": "agents/management/chief-architect.yaml",
+      "sha256": "ca021f6c509c4fb2e7ba2fdb758b93abfb158a061f5093b362f0fec9a99b673f",
+      "layer": "CORE",
+      "category": "agents:management"
+    },
+    {
+      "path": "agents/management/cto.yaml",
+      "sha256": "66b471b710eefba014ea8aa883cd6ec61a7163e3b9d3436ae5871004211d6aa0",
+      "layer": "CORE",
+      "category": "agents:management"
+    },
+    {
+      "path": "agents/management/pmo.yaml",
+      "sha256": "f5729da88fb7826f5007adafe9a99a583b8e636d138d7864a9d5f77e379970c6",
+      "layer": "CORE",
+      "category": "agents:management"
+    },
+    {
+      "path": "agents/management/qa-director.yaml",
+      "sha256": "090f7c870869f0daf418d656e920c484c68feb13e45eb9ec94f313e9b5cf7926",
+      "layer": "CORE",
+      "category": "agents:management"
+    },
+    {
+      "path": "agents/management/security-officer.yaml",
+      "sha256": "e3d10be6a1d3b4866a806f4d1b4ca6552696a132efdd4248906a80dcd2ca0be4",
+      "layer": "CORE",
+      "category": "agents:management"
+    },
+    {
+      "path": "agents/product/business-analyst.yaml",
+      "sha256": "d133bf53a97ee9e203d5a5c2ac797fef654d5639da16462f1985bc7d2c68e4ef",
+      "layer": "CORE",
+      "category": "agents:product"
+    },
+    {
+      "path": "agents/product/product-manager.yaml",
+      "sha256": "42ba7e350c26ea22aea8cb151f8a0a0b0446a30f4e9e07dc1483b0c5ede346e9",
+      "layer": "CORE",
+      "category": "agents:product"
+    },
+    {
+      "path": "agents/qa/automation-qa-engineer.yaml",
+      "sha256": "50aa5e06dee5fa58a9a945452c450e5f4ff56fb4eb1c7af5cd83e166277d0ea6",
+      "layer": "CORE",
+      "category": "agents:qa"
+    },
+    {
+      "path": "agents/qa/qa-engineer.yaml",
+      "sha256": "af80a8d6e478afa74c6cdbdb3382d2da9dd3c61d7755936f78150ec690fa2879",
+      "layer": "CORE",
+      "category": "agents:qa"
+    },
+    {
+      "path": "agents/registry.yaml",
+      "sha256": "150f817da96c508b1e3d6326ed7977183ffcfc194fd5067fd888b86c7d47cca1",
+      "layer": "CORE",
+      "category": "agents"
+    },
+    {
+      "path": "agents/security/security-engineer.yaml",
+      "sha256": "6fed4c0772e264b69cdd3651aa606065c60c2bb2261fbf932583bb8c1f0c7946",
+      "layer": "CORE",
+      "category": "agents:security"
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "726d893b9a3630a576ddb01a8b16b0c8c86c0d71204a2f06109ec3fbcbda76f7",
+      "layer": "CORE",
+      "category": "docs"
+    },
+    {
+      "path": "docs/directory-guide.md",
+      "sha256": "25233d9d1e4d63ae3b6de725597458c272a83894fab40c9c3a0a5ab059f64e98",
+      "layer": "CORE",
+      "category": "docs"
+    },
+    {
+      "path": "docs/getting-started.md",
+      "sha256": "f9da98397660eec01c5c90ad4775ed3ba5506bf2293833fd0cd69fc776323e02",
+      "layer": "CORE",
+      "category": "docs"
+    },
+    {
+      "path": "docs/git-and-release.md",
+      "sha256": "f4b11f3e2292e3de06ff4509c7ea79a4635532a4213dbb05dc0ca1a782aae835",
+      "layer": "CORE",
+      "category": "docs"
+    },
+    {
+      "path": "docs/glossary.md",
+      "sha256": "545931ff1b4e2ad1849c49a3012bf99d84e047146e3e3a1556c5b8fc6778916c",
+      "layer": "CORE",
+      "category": "docs"
+    },
+    {
+      "path": "examples/README.md",
+      "sha256": "9f9f28bbfb24f30defdf0c22cd6fcf56abbf9c4ef836330b5c412cf9432dd381",
+      "layer": "CORE",
+      "category": "examples"
+    },
+    {
+      "path": "examples/example-agent.yaml",
+      "sha256": "5bcabc32d78fba55fc78b5de91fed5aec5ae6d3cd1392b0c264b2e4331175c24",
+      "layer": "CORE",
+      "category": "examples"
+    },
+    {
+      "path": "examples/example-approval.json",
+      "sha256": "52315dec39135296e7c8459b26a7c9732f261f6654b13f1f594dc233c66d741a",
+      "layer": "CORE",
+      "category": "examples"
+    },
+    {
+      "path": "examples/example-platform-init-record.yaml",
+      "sha256": "2a2358e64cbd91e0f53b0bce64c6b0348cb2c56c9b49d5f324350998fa3c354c",
+      "layer": "CORE",
+      "category": "examples"
+    },
+    {
+      "path": "examples/example-task.json",
+      "sha256": "90e9179bf842059b0af84de8022299b3b950f1e2e0f9eb69ed45b8980db160c5",
+      "layer": "CORE",
+      "category": "examples"
+    },
+    {
+      "path": "examples/example-test-report.json",
+      "sha256": "2244e64b11881dbd877bc717d66bda8b3c17f899b878024d25288b5a34c9e348",
+      "layer": "CORE",
+      "category": "examples"
+    },
+    {
+      "path": "governance/agent-lifecycle.md",
+      "sha256": "79ada4014656af253034186de5f106699ec196b4952b3d510bbe4ec74fd78029",
+      "layer": "CORE",
+      "category": "governance"
+    },
+    {
+      "path": "governance/approval-policy.md",
+      "sha256": "c262f81138a19985b7cff2cb60e17b2926d04e1245c5590d8d24b642b373b10d",
+      "layer": "CORE",
+      "category": "governance"
+    },
+    {
+      "path": "governance/authority-matrix.md",
+      "sha256": "1c479e820ada78b46069264ee56102d3c965072103383a0b1109ebd227272197",
+      "layer": "CORE",
+      "category": "governance"
+    },
+    {
+      "path": "governance/change-control.md",
+      "sha256": "bf3603ee6cbc911e910fc816d7c21a325d4e850f95a2f6dd25289f2a5449b69f",
+      "layer": "CORE",
+      "category": "governance"
+    },
+    {
+      "path": "governance/governance-rules.md",
+      "sha256": "518660ca619505556860ff84a6b1543faf210e6eab6db1cc67ee32bc393e2e3e",
+      "layer": "CORE",
+      "category": "governance"
+    },
+    {
+      "path": "governance/organization-charter.md",
+      "sha256": "295742543ef3a58b33280b0bfc1ac35a15cbe2dc426449fed16a8bf50c7dbcbd",
+      "layer": "CORE",
+      "category": "governance"
+    },
+    {
+      "path": "governance/risk-management.md",
+      "sha256": "b3e519d94a2275b5df782038c3e32f4b0fa6b4dfd312ff117818f43f1801cbfd",
+      "layer": "CORE",
+      "category": "governance"
+    },
+    {
+      "path": "governance/security-and-permissions.md",
+      "sha256": "150a50afe8592112633b778ad9b463e59e1710e59d29f93c88b7a8edd919f247",
+      "layer": "CORE",
+      "category": "governance"
+    },
+    {
+      "path": "organization/departments.yaml",
+      "sha256": "334fecbb5ba8263a5f58f18094a110b34197eb5a6a292ecd5c74a2a48e319f51",
+      "layer": "CORE",
+      "category": "organization"
+    },
+    {
+      "path": "organization/dynamic-staffing-policy.md",
+      "sha256": "4d2f1a5c29fe038d83af356e28075d71b67a74cf9eb3f5d5ea2970dac4995ae3",
+      "layer": "CORE",
+      "category": "organization"
+    },
+    {
+      "path": "organization/org-chart.md",
+      "sha256": "e4cdf6e095ec2d4608b1a2b776c8f1a160cd5dec2a3c6878cfd37f2a1f4022ad",
+      "layer": "CORE",
+      "category": "organization"
+    },
+    {
+      "path": "organization/roles.yaml",
+      "sha256": "e8dd780b36f521988d30087fc3d5f81195376458edd18edcc5b1001a985eae32",
+      "layer": "CORE",
+      "category": "organization"
+    },
+    {
+      "path": "platforms/README.md",
+      "sha256": "5dd7cad5aafb7e52d87d3d04bdd934f3f3bc706191ea3034b400f1160eed2079",
+      "layer": "PLATFORM",
+      "category": "platforms"
+    },
+    {
+      "path": "platforms/qoder/acceptance-test.md",
+      "sha256": "7e4f395e548fb30e6e30e8d9c56299d1eacdc1894e26f8e4283f32ea1d48a85e",
+      "layer": "PLATFORM",
+      "category": "platform:qoder"
+    },
+    {
+      "path": "platforms/qoder/agent-config-guide.md",
+      "sha256": "8ff4bcc2ad4e1683ed62c57a63e0e962b89ac8c181e010a4941036540aef9311",
+      "layer": "PLATFORM",
+      "category": "platform:qoder"
+    },
+    {
+      "path": "platforms/qoder/capabilities.md",
+      "sha256": "04ac6dc6c469aab4f969b97bbacfec46b06641662b50ae33757e4fa66df0d125",
+      "layer": "PLATFORM",
+      "category": "platform:qoder"
+    },
+    {
+      "path": "platforms/qoder/cto-init-prompt.md",
+      "sha256": "4b0350d901e4122f7572336af87a2b38e49ec3988c8672cae489a68252de4122",
+      "layer": "PLATFORM",
+      "category": "platform:qoder"
+    },
+    {
+      "path": "platforms/qoder/init-guide.md",
+      "sha256": "6534fcc1e678542808a012f4771aeaee5882d5f59e202f7b67bd806a959592cd",
+      "layer": "PLATFORM",
+      "category": "platform:qoder"
+    },
+    {
+      "path": "platforms/qoder/management-roles.yaml",
+      "sha256": "128c27f41bb94e0ee2c3b8697537fd91eea2521998e0f1b8b9c020ae25865993",
+      "layer": "PLATFORM",
+      "category": "platform:qoder"
+    },
+    {
+      "path": "platforms/qoder/platform.yaml",
+      "sha256": "4b47e29aa7b92e20736231019c4852bd4a4e18bb15a5991889a144461804e7a9",
+      "layer": "PLATFORM",
+      "category": "platform:qoder"
+    },
+    {
+      "path": "platforms/qoder/project-rules.md",
+      "sha256": "0bedf9f3a811ddeb161648b7a68eee93d1347f628cd1eb54b2c1d3acc3abdc4c",
+      "layer": "PLATFORM",
+      "category": "platform:qoder"
+    },
+    {
+      "path": "platforms/qoder/skills-and-experts.md",
+      "sha256": "d163816bc57374737420d9634445056e1198c9f82566cde9ca634ce4f4a6fc7b",
+      "layer": "PLATFORM",
+      "category": "platform:qoder"
+    },
+    {
+      "path": "platforms/qoder/specialist-roles.yaml",
+      "sha256": "a62957795f380e78ba89436f285831ef3aecad186c380bca1e35d8c57971db0a",
+      "layer": "PLATFORM",
+      "category": "platform:qoder"
+    },
+    {
+      "path": "platforms/qoder/tool-permissions.md",
+      "sha256": "4717bf8da0dc35cbd0d56dbe6abc45ed228214d8363a5b86722de9f4d0b9f1fb",
+      "layer": "PLATFORM",
+      "category": "platform:qoder"
+    },
+    {
+      "path": "platforms/qoder/update-guide.md",
+      "sha256": "30420f8f3790fe8ee0af338bbdaee59dfb209feff9466d71ded6b4743e874337",
+      "layer": "PLATFORM",
+      "category": "platform:qoder"
+    },
+    {
+      "path": "platforms/trae/acceptance-test.md",
+      "sha256": "8df67256a0473bb39409ec1ae81b6bf6c35be0d6118be01ffa9e4388b0f306ee",
+      "layer": "PLATFORM",
+      "category": "platform:trae"
+    },
+    {
+      "path": "platforms/trae/agent-config-guide.md",
+      "sha256": "2903e6a6e9d89a8687e9d2a1a73b02f85764e0b5389151d86a2df50a11eb7218",
+      "layer": "PLATFORM",
+      "category": "platform:trae"
+    },
+    {
+      "path": "platforms/trae/capabilities.md",
+      "sha256": "3e0eb160935d5ea6089730a251df15b9c78a37db14483e52577f493226514eda",
+      "layer": "PLATFORM",
+      "category": "platform:trae"
+    },
+    {
+      "path": "platforms/trae/cto-init-prompt.md",
+      "sha256": "775b387dc7df213fa749fc8439209d842e20ea56b1ec7efa9afad8f97ae536df",
+      "layer": "PLATFORM",
+      "category": "platform:trae"
+    },
+    {
+      "path": "platforms/trae/init-guide.md",
+      "sha256": "7502d902d0304221630a73876148dc4ccf4d8377da6c5c85c6171132e530db2b",
+      "layer": "PLATFORM",
+      "category": "platform:trae"
+    },
+    {
+      "path": "platforms/trae/management-roles.yaml",
+      "sha256": "26eff83e94ba13458425f6f6be825dce808729916b36368b39890308a58d5bbd",
+      "layer": "PLATFORM",
+      "category": "platform:trae"
+    },
+    {
+      "path": "platforms/trae/platform.yaml",
+      "sha256": "ff17cf873f493870960be8a963463275979aaf6529c7e0aa86b189b6df73b765",
+      "layer": "PLATFORM",
+      "category": "platform:trae"
+    },
+    {
+      "path": "platforms/trae/project-rules.md",
+      "sha256": "42492383313d180ecf4ae2568c7def7736522b367e07804237e56ca53e3be5f0",
+      "layer": "PLATFORM",
+      "category": "platform:trae"
+    },
+    {
+      "path": "platforms/trae/skills-and-experts.md",
+      "sha256": "077468c7433344db9b9d7854eefcfc6e578266e32b6a1f62025a5f1926cc2291",
+      "layer": "PLATFORM",
+      "category": "platform:trae"
+    },
+    {
+      "path": "platforms/trae/specialist-roles.yaml",
+      "sha256": "532b523b9fca6000a5f5ff725e9680102bdbe67bfbcd38d3022d5d67e8ccd100",
+      "layer": "PLATFORM",
+      "category": "platform:trae"
+    },
+    {
+      "path": "platforms/trae/tool-permissions.md",
+      "sha256": "e5b41f9a5e4249f93bb8113a566d7377fe8898ce29b5c8e2b1a63b4a1c52ba5f",
+      "layer": "PLATFORM",
+      "category": "platform:trae"
+    },
+    {
+      "path": "platforms/trae/update-guide.md",
+      "sha256": "ef07ff8b988c07221ce3dea684400c680f96334ca87c68f194e483e3da3e86b9",
+      "layer": "PLATFORM",
+      "category": "platform:trae"
+    },
+    {
+      "path": "platforms/workbuddy/acceptance-test.md",
+      "sha256": "6e1ce1de04db74908312824009582338a701328445e364d0ef675869d0b0c6c1",
+      "layer": "PLATFORM",
+      "category": "platform:workbuddy"
+    },
+    {
+      "path": "platforms/workbuddy/agent-config-guide.md",
+      "sha256": "fe9bafaaa7547ccdb4b481d5f157df0fbd2cad728a84b3e011f2c62d451d488b",
+      "layer": "PLATFORM",
+      "category": "platform:workbuddy"
+    },
+    {
+      "path": "platforms/workbuddy/capabilities.md",
+      "sha256": "f03a11966642e59ea37985ea359fa53eaa6fcc5dc5d54aa7a3bf9b8a4692b76a",
+      "layer": "PLATFORM",
+      "category": "platform:workbuddy"
+    },
+    {
+      "path": "platforms/workbuddy/cto-init-prompt.md",
+      "sha256": "7ad4844e6c19d798bf861abb1dd6ef4173aeb829ee07e23f54fde5cd0aef59a9",
+      "layer": "PLATFORM",
+      "category": "platform:workbuddy"
+    },
+    {
+      "path": "platforms/workbuddy/init-guide.md",
+      "sha256": "2cffa70f1f66aa8101a0002985315040bede601e48130644c7078425cc162ed6",
+      "layer": "PLATFORM",
+      "category": "platform:workbuddy"
+    },
+    {
+      "path": "platforms/workbuddy/management-roles.yaml",
+      "sha256": "d9a93c3409c92c3e9060420a6151220f35d5d1a1e4c6ea609b0bc1ca41addb1c",
+      "layer": "PLATFORM",
+      "category": "platform:workbuddy"
+    },
+    {
+      "path": "platforms/workbuddy/platform.yaml",
+      "sha256": "eb2ac8563a1044d5c76b006b6a023d0cc123fcd98524ef357793f512a087f8ad",
+      "layer": "PLATFORM",
+      "category": "platform:workbuddy"
+    },
+    {
+      "path": "platforms/workbuddy/project-rules.md",
+      "sha256": "1dabbca852e235719873b959bf9dc1b5c380b983badeacdee9e5fef1a8735866",
+      "layer": "PLATFORM",
+      "category": "platform:workbuddy"
+    },
+    {
+      "path": "platforms/workbuddy/skills-and-experts.md",
+      "sha256": "ab7a3408bc79157e65c86d36cf82449b2d2016ac365bbc4b33c381f7cc1a46cd",
+      "layer": "PLATFORM",
+      "category": "platform:workbuddy"
+    },
+    {
+      "path": "platforms/workbuddy/specialist-roles.yaml",
+      "sha256": "5f1780a561d5434a7f6cb4b037c27bfcdb14a8b7305b326299a91d4f850875e4",
+      "layer": "PLATFORM",
+      "category": "platform:workbuddy"
+    },
+    {
+      "path": "platforms/workbuddy/tool-permissions.md",
+      "sha256": "4957af9bc95e79192ca1d8a0c88aecd9096ee007b452525dc1c490ec690e9004",
+      "layer": "PLATFORM",
+      "category": "platform:workbuddy"
+    },
+    {
+      "path": "platforms/workbuddy/update-guide.md",
+      "sha256": "dca3c3abb0aaa36f61d707fd3b50f24f8f3795be34a7ee76f72ece5671baa2ad",
+      "layer": "PLATFORM",
+      "category": "platform:workbuddy"
+    },
+    {
+      "path": "prompts/README.md",
+      "sha256": "13c6f9dc482a737b0957f487e8b8c2e352042477aa6a5e129a3501d669ea174d",
+      "layer": "CORE",
+      "category": "prompts"
+    },
+    {
+      "path": "prompts/departments/architecture-lead.md",
+      "sha256": "3dea4d97077424d7c2e7f89bb19e9b8c48fc20ea8b0e0675d13b977c4fbf3f32",
+      "layer": "CORE",
+      "category": "prompts:departments"
+    },
+    {
+      "path": "prompts/departments/chief-architect.md",
+      "sha256": "8c2a5d0258ca87f52989f8b37250f238d035af6632ddbc41cfa4708e6cfcb1b5",
+      "layer": "CORE",
+      "category": "prompts:departments"
+    },
+    {
+      "path": "prompts/departments/delivery-lead.md",
+      "sha256": "343dc01f5b79442769596e53e0878fcdbde55556cfd6d25ae7c9b47f12e00a06",
+      "layer": "CORE",
+      "category": "prompts:departments"
+    },
+    {
+      "path": "prompts/departments/design-lead.md",
+      "sha256": "49d722d6d90b4dbef0183f6400bd817c37ad3c133119aad05deefd5a23f4bb85",
+      "layer": "CORE",
+      "category": "prompts:departments"
+    },
+    {
+      "path": "prompts/departments/devops-lead.md",
+      "sha256": "8be04dfcb0c9a6554f950652d63f5ebde646847ba6294115d309c6d75e21915c",
+      "layer": "CORE",
+      "category": "prompts:departments"
+    },
+    {
+      "path": "prompts/departments/engineering-lead.md",
+      "sha256": "b5d0dc1ae92af7dec141f77f9cd05a094a5e82c22c8f6a69844527570904b7b9",
+      "layer": "CORE",
+      "category": "prompts:departments"
+    },
+    {
+      "path": "prompts/departments/pmo.md",
+      "sha256": "5e60c7b9898793d3848deb560a86ad90b2db4aa6a788c0a40b4acc24e0628155",
+      "layer": "CORE",
+      "category": "prompts:departments"
+    },
+    {
+      "path": "prompts/departments/product-lead.md",
+      "sha256": "ac37029ead12f4e06230f417ec1930a24b4223b2aadc93a5f4c5f7c8240529e6",
+      "layer": "CORE",
+      "category": "prompts:departments"
+    },
+    {
+      "path": "prompts/departments/qa-director.md",
+      "sha256": "1c04da714678043498362e4863294f89cccf967c5306cde2ace11a9b852fa744",
+      "layer": "CORE",
+      "category": "prompts:departments"
+    },
+    {
+      "path": "prompts/departments/qa-lead.md",
+      "sha256": "7eb4c2bff5e6144789997d73a49b2ed50f951eb1f7bae436aa905ac63998b11a",
+      "layer": "CORE",
+      "category": "prompts:departments"
+    },
+    {
+      "path": "prompts/departments/security-lead.md",
+      "sha256": "c17aca7ecbd0d8af7df734219ed51b789a47212401273c35687c24f38e359dd0",
+      "layer": "CORE",
+      "category": "prompts:departments"
+    },
+    {
+      "path": "prompts/departments/security-officer.md",
+      "sha256": "cb877077b20df430e88c7692f57ee41de52fcc719156b58230d0c10c2c24f50a",
+      "layer": "CORE",
+      "category": "prompts:departments"
+    },
+    {
+      "path": "prompts/master/cto-master-prompt.md",
+      "sha256": "3ced7a9e212f5c9fb8c91866328b724aa0ae2b39c2ceafb271bfe29a165f7fe4",
+      "layer": "CORE",
+      "category": "prompts:master"
+    },
+    {
+      "path": "prompts/specialists/automation-qa-engineer.md",
+      "sha256": "a2846c82f2860d2505115311cb27bb2c2f3f7a7a46cdf6db55c9ca8e54e36ea8",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/backend-engineer.md",
+      "sha256": "856d4bc17c416934be2aa416e8caedce3163bc32aa30404aa12bcda33d047e10",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/business-analyst.md",
+      "sha256": "e6e257902cc15945f8e16833a42c491fa4278cbb060aa44bdcfa10fc1a0443d4",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/devops-engineer.md",
+      "sha256": "cfc51cc47e4384842f7f3bdd5f53d44be01daea656080c9a1be4c71682845357",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/embedded-engineer.md",
+      "sha256": "0252d1b719449563ae555737ece7460547ef87a40a5f9567d32f6a9227977e2a",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/frontend-engineer.md",
+      "sha256": "50119113b9ca8a6b8970c577d2f6c3e83e5008ad6ec3b9f143b06e24e69cb09c",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/mobile-engineer.md",
+      "sha256": "952556cdaa8efac6827416b60b511c0b7ff951056e6cb52c926a72ec6374fb1a",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/platform-engineer.md",
+      "sha256": "f3200ac596518d4e283814a7ba7e38b412a48ba03805cbd91d848ddca18cd412",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/product-manager.md",
+      "sha256": "8d297346d1adadc0bf0168e155eb7d213823836d2bce6f539618e70a6218c96f",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/qa-engineer.md",
+      "sha256": "a5842073338a13291b1990bf8f1c4804f52cc50a54ed6597712d56dbb597eee7",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/release-manager.md",
+      "sha256": "eb409601da53ab670245758cebea07bfd156350ef2f7ebf5211abbc64716e29b",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/security-engineer.md",
+      "sha256": "00a574d8c86e9193319b1a9047ba1f51035da474da39b6e3c0796aadeccb76b0",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/solution-architect.md",
+      "sha256": "bfc5b50290c5ff8088ac562896dc395a600337010c1d60ddad430ccb4b89a8a3",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/system-architect.md",
+      "sha256": "3bc0a20dad8c6bb59d5a8b702a198d1b7eb05ac552e39660d0ff740b20b8917d",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/technical-writer.md",
+      "sha256": "6c6cf6fea9e0947c67b8c3312288a7f7a6fe77ca29be77019635050d3b09c3d0",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "prompts/specialists/ux-designer.md",
+      "sha256": "b633bead6b0183000f18f03e2c308ff29095331104f136dc4347d2bb3bf9334f",
+      "layer": "CORE",
+      "category": "prompts:specialists"
+    },
+    {
+      "path": "protocols/escalation-protocol.md",
+      "sha256": "3eebbe9412cc09a93361cb8aeaaa0af52c29e3adf9ff3d26d41c6ea9f28370b7",
+      "layer": "CORE",
+      "category": "protocols"
+    },
+    {
+      "path": "protocols/handoff-protocol.md",
+      "sha256": "79003992db68d711b0e06a40f19c4102e61d8bc47319f584976415c4bed6a6db",
+      "layer": "CORE",
+      "category": "protocols"
+    },
+    {
+      "path": "protocols/qatp.md",
+      "sha256": "9e77246ede625938050ebba97731f3a2b3f9745bc03b1da12a65f50388269784",
+      "layer": "CORE",
+      "category": "protocols"
+    },
+    {
+      "path": "protocols/reporting-protocol.md",
+      "sha256": "4ed7c33260f10af662978b65059ff0b02ad4cd1f27a7e4ee815251063e7d6bb0",
+      "layer": "CORE",
+      "category": "protocols"
+    },
+    {
+      "path": "protocols/task-state-machine.yaml",
+      "sha256": "d22a4cc751516785931d34bc48a8ee841bd7061a69da8181b321db5b6d1a28c0",
+      "layer": "CORE",
+      "category": "protocols"
+    },
+    {
+      "path": "schemas/agent.schema.json",
+      "sha256": "64d2394ff4a367b104b267f804b18668b46a42896a6176f872bb09fcb276866f",
+      "layer": "CORE",
+      "category": "schemas"
+    },
+    {
+      "path": "schemas/approval.schema.json",
+      "sha256": "511ba35622a54b69eb35078e2b683f6dc39bb69ef038af548afdc7fa84251deb",
+      "layer": "CORE",
+      "category": "schemas"
+    },
+    {
+      "path": "schemas/manifest.schema.json",
+      "sha256": "455576714614a655153416b7e00d803ce0be73407fcadeff6b6d5551ce5f8f06",
+      "layer": "CORE",
+      "category": "schemas"
+    },
+    {
+      "path": "schemas/platform-manifest.schema.json",
+      "sha256": "f31e98b2fcb69ee1a2d5131fe07954d5e7177b18c4556640558dfb31413abe22",
+      "layer": "CORE",
+      "category": "schemas"
+    },
+    {
+      "path": "schemas/task.schema.json",
+      "sha256": "b53874d00427989338e9d94d4e727bb84bd5d2771d36b93920fc43a27517ef2e",
+      "layer": "CORE",
+      "category": "schemas"
+    },
+    {
+      "path": "schemas/test-report.schema.json",
+      "sha256": "227f48d4acaad32ecdb122a4c141606cf020df726f1bb7bc863b5bd77306ef69",
+      "layer": "CORE",
+      "category": "schemas"
+    },
+    {
+      "path": "standards/context-isolation-standard.md",
+      "sha256": "27045929951e87146a2eba622b08dbb6dbe4ff4d9b9f2002b9a73455f89664ab",
+      "layer": "CORE",
+      "category": "standards"
+    },
+    {
+      "path": "standards/documentation-standard.md",
+      "sha256": "75b8ee1165505bcf093414b392650b2e7affcf7d7686da927462a78df1cbadc9",
+      "layer": "CORE",
+      "category": "standards"
+    },
+    {
+      "path": "standards/prompt-engineering-standard.md",
+      "sha256": "9c7d2f5340ce37afd9417119b4aee2deb7c92dc42bbbb5c1e3306a1cf6a6e61a",
+      "layer": "CORE",
+      "category": "standards"
+    },
+    {
+      "path": "standards/quality-gates.md",
+      "sha256": "4149d53f807d21f8d0607bb974687b2e854cfc87f7d6c7f44a7be2cd5e208f9d",
+      "layer": "CORE",
+      "category": "standards"
+    },
+    {
+      "path": "standards/software-engineering-standard.md",
+      "sha256": "d062c9ac05d27cdb6f40fe6cd9a687070930dba2c0e1e24dc15ad32d13d0d9d4",
+      "layer": "CORE",
+      "category": "standards"
+    },
+    {
+      "path": "standards/sync-and-update-standard.md",
+      "sha256": "13835d6820b4604418792091644dcf5a46289a3ee99c18dc309388e6e81bc3e1",
+      "layer": "CORE",
+      "category": "standards"
+    },
+    {
+      "path": "standards/versioning-standard.md",
+      "sha256": "2cafe24c1c82a9a104232df8fa2ba4dfd680a2ce89e8406ab9caf7a7b8e55fb1",
+      "layer": "CORE",
+      "category": "standards"
+    },
+    {
+      "path": "templates/agent-definition.yaml",
+      "sha256": "e46a7634ebdc0dfee6e71bc4ef7df78eb0a965591006f351cb10233601a9ccb3",
+      "layer": "CORE",
+      "category": "templates"
+    },
+    {
+      "path": "templates/approval-request.yaml",
+      "sha256": "858bb5e654df4a64798cbfa95bb5e02840abb1c467649498a4d4298d653c15e9",
+      "layer": "CORE",
+      "category": "templates"
+    },
+    {
+      "path": "templates/architecture-decision-record.md",
+      "sha256": "0914f41fa970cb66c2745dfda98a217356ac219411d50db6705121e215019775",
+      "layer": "CORE",
+      "category": "templates"
+    },
+    {
+      "path": "templates/code-review-report.md",
+      "sha256": "53aaaff1b6b400e30b6bc9ed0c2c9972c8fa78becc5707619fa8675bc0b3048a",
+      "layer": "CORE",
+      "category": "templates"
+    },
+    {
+      "path": "templates/delivery-report.md",
+      "sha256": "eb4c8c4b969ecb19abdd67e38c5d7eeca8c55d5414db9c4ab4069aefb5b53b57",
+      "layer": "CORE",
+      "category": "templates"
+    },
+    {
+      "path": "templates/handoff-note.md",
+      "sha256": "f698dec22226617ba54d032be76689163bc7bd864fe67408b9ad94c1cb631f0c",
+      "layer": "CORE",
+      "category": "templates"
+    },
+    {
+      "path": "templates/prd.md",
+      "sha256": "810f79b2815bf62d951cb4a90ad3361859b78207497be5e832e15df065adb36b",
+      "layer": "CORE",
+      "category": "templates"
+    },
+    {
+      "path": "templates/project-init.md",
+      "sha256": "1973453256358566822978d7138f7035028658265b7dc173f56a8087d0348e5c",
+      "layer": "CORE",
+      "category": "templates"
+    },
+    {
+      "path": "templates/security-review-report.md",
+      "sha256": "f130647e2954afd9b6b784b14b218289bdfe0816daa8f2439f6eb212194398e9",
+      "layer": "CORE",
+      "category": "templates"
+    },
+    {
+      "path": "templates/task.yaml",
+      "sha256": "0f40ce0940afa30e685bdcaa08e072f9584c60d4abde1dcd800f19e5f0bc5f24",
+      "layer": "CORE",
+      "category": "templates"
+    },
+    {
+      "path": "templates/test-report.md",
+      "sha256": "bbbc287201321a43fce019cb462b93189aa0261eea419596080f6188e82bf30b",
+      "layer": "CORE",
+      "category": "templates"
+    },
+    {
+      "path": "validation/acceptance-test-plan.md",
+      "sha256": "803059a18f43465c0a07db9080a5802c1d841068529410ddfc75120d9d9689fc",
+      "layer": "CORE",
+      "category": "validation"
+    },
+    {
+      "path": "validation/checks.md",
+      "sha256": "b6f1e7e57c50749838c2b9c7fcdb3d811c01a33cb552c1e1847f4a93830279fe",
+      "layer": "CORE",
+      "category": "validation"
+    },
+    {
+      "path": "validation/generate_manifest.py",
+      "sha256": "b87660313b0ff8dbabb634ad20726a0c5a8c5255a0a81454e4309bc9def9c6fe",
+      "layer": "CORE",
+      "category": "validation"
+    },
+    {
+      "path": "validation/validate.py",
+      "sha256": "f744a093c4647ccd8ddf7ab485293ded2601fa2a1c94db2260266b03a889b602",
+      "layer": "CORE",
+      "category": "validation"
+    },
+    {
+      "path": "workflows/README.md",
+      "sha256": "2a5177215db8419c54a3cc37bbfbec358f55245197660ffb0eac6bdf2333c82d",
+      "layer": "CORE",
+      "category": "workflows"
+    },
+    {
+      "path": "workflows/lifecycle-gates.yaml",
+      "sha256": "1fb499e18d328a5f8cd3bb647178926c90f9b83d517cc3385789ab5a4879e1a2",
+      "layer": "CORE",
+      "category": "workflows"
+    },
+    {
+      "path": "workflows/sdlc-overview.md",
+      "sha256": "3d2a3a2d1c41ca3f4e3013b6d87bd60cb0feb4801c3f84491858f6a7fdbd304c",
+      "layer": "CORE",
+      "category": "workflows"
+    },
+    {
+      "path": "workflows/workflow-bugfix.md",
+      "sha256": "2a3ed9a7151db1487087476380b2941e2d9a92ca16c8ffded6a2f98d48d8ca80",
+      "layer": "CORE",
+      "category": "workflows"
+    },
+    {
+      "path": "workflows/workflow-code-audit.md",
+      "sha256": "34cf0f36e14459d1e8d1cca8583a5c86844c120818fbd319093b5ea98d515e53",
+      "layer": "CORE",
+      "category": "workflows"
+    },
+    {
+      "path": "workflows/workflow-feature.md",
+      "sha256": "a248f33e33718dcfaceda6bf678de8dbbac9dcad000ee34c23e5a166c5115d92",
+      "layer": "CORE",
+      "category": "workflows"
+    },
+    {
+      "path": "workflows/workflow-new-project.md",
+      "sha256": "06eb6ff72a29b491d348b9e4d894e0e242943cf1b878287a7ee6923710fb38a6",
+      "layer": "CORE",
+      "category": "workflows"
+    },
+    {
+      "path": "workflows/workflow-refactoring.md",
+      "sha256": "42507a6b56825d802b38e9d0eb31ea3e13b0738f6a217b4ff195ef40421a1727",
+      "layer": "CORE",
+      "category": "workflows"
+    },
+    {
+      "path": "workflows/workflow-release.md",
+      "sha256": "441fc9bf791d00a7db541de4c6bb3a2864cbacde37ab4774360b14bfd6dcdfd5",
+      "layer": "CORE",
+      "category": "workflows"
+    },
+    {
+      "path": "workflows/workflow-testing.md",
+      "sha256": "b93c1018b1f9697046089e008976ab8c3e6e06e8697fe97ccc7822d6908b0538",
+      "layer": "CORE",
+      "category": "workflows"
+    }
+  ],
+  "changelog_ref": "CHANGELOG.md",
+  "validation": {
+    "script": "validation/validate.py",
+    "command": "python3 validation/validate.py"
+  }
+}

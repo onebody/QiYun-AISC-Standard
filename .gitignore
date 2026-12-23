@@ -1,0 +1,26 @@
+# 本地环境与临时文件
+.DS_Store
+*.log
+*.tmp
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 密钥与敏感配置（禁止提交）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# 本地项目运行产物
+.qiyun/evidence/
+.qiyun/tasks/
+.qiyun/approvals/
+
+# 打包产物
+*.zip
+dist/

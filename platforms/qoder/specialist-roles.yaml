@@ -1,0 +1,75 @@
+# Qoder 平台专业角色配置
+# 按需创建：仅实例化有任务支撑的角色；可扩展新角色（见 agents/README.md）。
+platform_id: qoder
+core_version: "1.0.0"
+adapter_version: "1.0.0"
+instance_naming: "qoder-{{project_id}}-<agent_id>"
+status_note: "所有条目的平台创建方式为 TO_VERIFY；CORE 定义与提示词引用为已确认。"
+
+roles:
+  - agent_id: product-manager
+    core_ref: agents/product/product-manager.yaml
+    prompt_ref: prompts/specialists/product-manager.md
+    status: TO_VERIFY
+  - agent_id: business-analyst
+    core_ref: agents/product/business-analyst.yaml
+    prompt_ref: prompts/specialists/business-analyst.md
+    status: TO_VERIFY
+  - agent_id: solution-architect
+    core_ref: agents/architecture/solution-architect.yaml
+    prompt_ref: prompts/specialists/solution-architect.md
+    status: TO_VERIFY
+  - agent_id: system-architect
+    core_ref: agents/architecture/system-architect.yaml
+    prompt_ref: prompts/specialists/system-architect.md
+    status: TO_VERIFY
+  - agent_id: ux-designer
+    core_ref: agents/design/ux-designer.yaml
+    prompt_ref: prompts/specialists/ux-designer.md
+    status: TO_VERIFY
+  - agent_id: backend-engineer
+    core_ref: agents/engineering/backend-engineer.yaml
+    prompt_ref: prompts/specialists/backend-engineer.md
+    status: TO_VERIFY
+  - agent_id: frontend-engineer
+    core_ref: agents/engineering/frontend-engineer.yaml
+    prompt_ref: prompts/specialists/frontend-engineer.md
+    status: TO_VERIFY
+  - agent_id: embedded-engineer
+    core_ref: agents/engineering/embedded-engineer.yaml
+    prompt_ref: prompts/specialists/embedded-engineer.md
+    status: TO_VERIFY
+  - agent_id: mobile-engineer
+    core_ref: agents/engineering/mobile-engineer.yaml
+    prompt_ref: prompts/specialists/mobile-engineer.md
+    status: TO_VERIFY
+  - agent_id: qa-engineer
+    core_ref: agents/qa/qa-engineer.yaml
+    prompt_ref: prompts/specialists/qa-engineer.md
+    status: TO_VERIFY
+  - agent_id: automation-qa-engineer
+    core_ref: agents/qa/automation-qa-engineer.yaml
+    prompt_ref: prompts/specialists/automation-qa-engineer.md
+    status: TO_VERIFY
+  - agent_id: security-engineer
+    core_ref: agents/security/security-engineer.yaml
+    prompt_ref: prompts/specialists/security-engineer.md
+    status: TO_VERIFY
+  - agent_id: devops-engineer
+    core_ref: agents/devops/devops-engineer.yaml
+    prompt_ref: prompts/specialists/devops-engineer.md
+    status: TO_VERIFY
+  - agent_id: platform-engineer
+    core_ref: agents/devops/platform-engineer.yaml
+    prompt_ref: prompts/specialists/platform-engineer.md
+    status: TO_VERIFY
+  - agent_id: release-manager
+    core_ref: agents/delivery/release-manager.yaml
+    prompt_ref: prompts/specialists/release-manager.md
+    status: TO_VERIFY
+  - agent_id: technical-writer
+    core_ref: agents/delivery/technical-writer.yaml
+    prompt_ref: prompts/specialists/technical-writer.md
+    status: TO_VERIFY
+
+extension_rule: "新角色必须先完成 CORE 侧登记与校验，再在平台侧实例化。"

@@ -1,0 +1,43 @@
+{
+  "report_id": "TR-T-PROJ-001-1",
+  "task_id": "T-PROJ-001",
+  "project_id": "PROJECT-EXAMPLE",
+  "executed_by": "qa-engineer",
+  "reviewed_by": "qa-director",
+  "executed_at": "2026-12-24T11:30:00+08:00",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "environment": {
+    "os": "macOS 15.2 (arm64)",
+    "runtime": "Python 3.12.4",
+    "dependencies": "pytest 8.3.3",
+    "env_id": "ci-local-01"
+  },
+  "scope": {
+    "covered_criteria": ["AC-1"],
+    "not_covered": ["AC-2 的异常路径测试因用例尚未合入暂未执行"]
+  },
+  "results": [
+    {
+      "case_id": "TC-1",
+      "description": "健康检查端点正常响应",
+      "acceptance_criteria": ["AC-1"],
+      "command": "pytest tests/health/ -q",
+      "exit_code": 0,
+      "status": "PASS",
+      "artifacts": ["logs/pytest-health.log"]
+    },
+    {
+      "case_id": "TC-2",
+      "description": "未知路径错误响应不含堆栈",
+      "acceptance_criteria": ["AC-2"],
+      "command": null,
+      "exit_code": null,
+      "status": "NOT_RUN",
+      "artifacts": []
+    }
+  ],
+  "defects": [],
+  "overall_result": "PARTIAL",
+  "coverage": "未度量",
+  "notes": "存在 NOT_RUN 用例，整体结果不得为 PASS；待用例合入后重跑"
+}

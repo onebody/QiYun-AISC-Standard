@@ -1,0 +1,358 @@
+# QiYun AI Software Company 专业 Agent 注册表
+# 角色定义文件在 agents/<category>/<agent_id>.yaml；本文件是快速检索与复用评估入口。
+# 说明：performance_summary 只在有真实任务验收数据后更新，禁止虚构。
+schema_version: "1.0.0"
+core_version: "1.0.0"
+registry_updated_at: "2026-12-24"
+
+agents:
+  - agent_id: cto
+    type: management
+    category: management
+    definition_ref: agents/management/cto.yaml
+    prompt_ref: prompts/master/cto-master-prompt.md
+    status: active
+    reuse_policy: global
+    capability_domains: [governance, orchestration, delivery-management, architecture-oversight]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: pmo
+    type: management
+    category: management
+    definition_ref: agents/management/pmo.yaml
+    prompt_ref: prompts/departments/pmo.md
+    status: active
+    reuse_policy: global
+    capability_domains: [project-management, task-governance, audit-traceability, process-compliance]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: chief-architect
+    type: management
+    category: management
+    definition_ref: agents/management/chief-architect.yaml
+    prompt_ref: prompts/departments/chief-architect.md
+    status: active
+    reuse_policy: global
+    capability_domains: [architecture, system-design, technology-selection, technical-risk]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: qa-director
+    type: management
+    category: management
+    definition_ref: agents/management/qa-director.yaml
+    prompt_ref: prompts/departments/qa-director.md
+    status: active
+    reuse_policy: global
+    capability_domains: [quality-assurance, test-governance, acceptance-review, defect-management]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: security-officer
+    type: management
+    category: management
+    definition_ref: agents/management/security-officer.yaml
+    prompt_ref: prompts/departments/security-officer.md
+    status: active
+    reuse_policy: global
+    capability_domains: [security, access-control, secret-management, threat-modeling, incident-response]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: product-manager
+    type: specialist
+    category: product
+    definition_ref: agents/product/product-manager.yaml
+    prompt_ref: prompts/specialists/product-manager.md
+    status: active
+    reuse_policy: global
+    capability_domains: [product-management, requirements-analysis, acceptance-criteria]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: business-analyst
+    type: specialist
+    category: product
+    definition_ref: agents/product/business-analyst.yaml
+    prompt_ref: prompts/specialists/business-analyst.md
+    status: active
+    reuse_policy: global
+    capability_domains: [business-analysis, process-modeling, domain-modeling]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: solution-architect
+    type: specialist
+    category: architecture
+    definition_ref: agents/architecture/solution-architect.yaml
+    prompt_ref: prompts/specialists/solution-architect.md
+    status: active
+    reuse_policy: global
+    capability_domains: [solution-architecture, technology-selection, system-design, api-design]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: system-architect
+    type: specialist
+    category: architecture
+    definition_ref: agents/architecture/system-architect.yaml
+    prompt_ref: prompts/specialists/system-architect.md
+    status: active
+    reuse_policy: global
+    capability_domains: [detailed-design, data-modeling, interface-contract, system-design]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: ux-designer
+    type: specialist
+    category: design
+    definition_ref: agents/design/ux-designer.yaml
+    prompt_ref: prompts/specialists/ux-designer.md
+    status: active
+    reuse_policy: global
+    capability_domains: [ux-design, interaction-design, ui-specification, accessibility]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: backend-engineer
+    type: specialist
+    category: engineering
+    definition_ref: agents/engineering/backend-engineer.yaml
+    prompt_ref: prompts/specialists/backend-engineer.md
+    status: active
+    reuse_policy: global
+    capability_domains: [backend, api-implementation, database, service-engineering]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: frontend-engineer
+    type: specialist
+    category: engineering
+    definition_ref: agents/engineering/frontend-engineer.yaml
+    prompt_ref: prompts/specialists/frontend-engineer.md
+    status: active
+    reuse_policy: global
+    capability_domains: [frontend, ui-implementation, web]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: embedded-engineer
+    type: specialist
+    category: engineering
+    definition_ref: agents/engineering/embedded-engineer.yaml
+    prompt_ref: prompts/specialists/embedded-engineer.md
+    status: active
+    reuse_policy: global
+    capability_domains: [embedded, firmware, hardware-interface]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: mobile-engineer
+    type: specialist
+    category: engineering
+    definition_ref: agents/engineering/mobile-engineer.yaml
+    prompt_ref: prompts/specialists/mobile-engineer.md
+    status: active
+    reuse_policy: global
+    capability_domains: [mobile, android, app-engineering]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: qa-engineer
+    type: specialist
+    category: qa
+    definition_ref: agents/qa/qa-engineer.yaml
+    prompt_ref: prompts/specialists/qa-engineer.md
+    status: active
+    reuse_policy: global
+    capability_domains: [quality-assurance, functional-testing, regression-testing]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: automation-qa-engineer
+    type: specialist
+    category: qa
+    definition_ref: agents/qa/automation-qa-engineer.yaml
+    prompt_ref: prompts/specialists/automation-qa-engineer.md
+    status: active
+    reuse_policy: global
+    capability_domains: [test-automation, test-framework, ci-testing]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: security-engineer
+    type: specialist
+    category: security
+    definition_ref: agents/security/security-engineer.yaml
+    prompt_ref: prompts/specialists/security-engineer.md
+    status: active
+    reuse_policy: global
+    capability_domains: [security, appsec, network-security, dependency-audit]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: devops-engineer
+    type: specialist
+    category: devops
+    definition_ref: agents/devops/devops-engineer.yaml
+    prompt_ref: prompts/specialists/devops-engineer.md
+    status: active
+    reuse_policy: global
+    capability_domains: [devops, ci-cd, containerization, infrastructure]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: platform-engineer
+    type: specialist
+    category: devops
+    definition_ref: agents/devops/platform-engineer.yaml
+    prompt_ref: prompts/specialists/platform-engineer.md
+    status: active
+    reuse_policy: global
+    capability_domains: [platform-engineering, infrastructure-as-code, developer-experience]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: release-manager
+    type: specialist
+    category: delivery
+    definition_ref: agents/delivery/release-manager.yaml
+    prompt_ref: prompts/specialists/release-manager.md
+    status: active
+    reuse_policy: global
+    capability_domains: [release-management, delivery-coordination, change-verification]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+  - agent_id: technical-writer
+    type: specialist
+    category: delivery
+    definition_ref: agents/delivery/technical-writer.yaml
+    prompt_ref: prompts/specialists/technical-writer.md
+    status: active
+    reuse_policy: global
+    capability_domains: [technical-writing, documentation, delivery-packaging]
+    performance_summary:
+      tasks_completed: 0
+      first_pass_rate: null
+      rework_reasons: []
+      last_active_at: null
+
+# 能力域目录（非穷举，可按项目扩展新 domain）
+capability_domain_catalog:
+  - domain: language-java
+    description: Java 生态开发与 JVM 调优
+    agents: [backend-engineer, mobile-engineer]
+  - domain: language-rust
+    description: Rust 系统编程
+    agents: [backend-engineer, embedded-engineer]
+  - domain: language-python
+    description: Python 开发与脚本自动化
+    agents: [backend-engineer, automation-qa-engineer]
+  - domain: language-go
+    description: Go 服务端开发
+    agents: [backend-engineer, devops-engineer]
+  - domain: language-javascript-typescript
+    description: JS/TS 前后端开发
+    agents: [frontend-engineer, automation-qa-engineer]
+  - domain: language-c-cpp
+    description: C/C++ 系统与嵌入式开发
+    agents: [embedded-engineer]
+  - domain: embedded-esp-idf
+    description: ESP-IDF 固件开发
+    agents: [embedded-engineer]
+  - domain: mobile-android
+    description: Android 应用开发
+    agents: [mobile-engineer]
+  - domain: infra-docker
+    description: Docker 容器化
+    agents: [devops-engineer, platform-engineer]
+  - domain: infra-kubernetes
+    description: Kubernetes 编排
+    agents: [devops-engineer, platform-engineer]
+  - domain: data-database
+    description: 数据库设计与调优
+    agents: [backend-engineer, system-architect]
+  - domain: frontend
+    description: 前端工程
+    agents: [frontend-engineer]
+  - domain: backend
+    description: 后端工程
+    agents: [backend-engineer]
+  - domain: embedded
+    description: 嵌入式工程
+    agents: [embedded-engineer]
+  - domain: test-automation
+    description: 自动化测试
+    agents: [automation-qa-engineer]
+  - domain: ai-agent
+    description: AI Agent 与提示词工程（按需创建专用 Agent）
+    agents: []
+  - domain: devops
+    description: DevOps 与运维
+    agents: [devops-engineer, platform-engineer]
+  - domain: security
+    description: 网络与安全
+    agents: [security-engineer, security-officer]

@@ -1,0 +1,230 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qiyun-aisc-standard/schemas/task.schema.json",
+  "title": "QiYun Agent Task Protocol (QATP) Task",
+  "description": "QATP 任务单 Schema；status 枚举必须与 protocols/task-state-machine.yaml 一致。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "protocol_version",
+    "task_id",
+    "project_id",
+    "title",
+    "objective",
+    "owner",
+    "assigned_agents",
+    "dependencies",
+    "allowed_scope",
+    "forbidden_scope",
+    "risk_level",
+    "acceptance_criteria",
+    "deliverables",
+    "approval_required",
+    "status",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "protocol_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]*$"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assigned_agents": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "allowed_scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "forbidden_scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "verification"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "deliverables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "approval_required": {
+      "type": "string",
+      "enum": ["NONE", "CTO", "CEO"]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "BACKLOG",
+        "ANALYSIS",
+        "PLANNING",
+        "APPROVAL_REQUIRED",
+        "READY",
+        "IN_PROGRESS",
+        "REVIEW",
+        "TESTING",
+        "ACCEPTANCE",
+        "DONE",
+        "BLOCKED",
+        "FAILED",
+        "REWORK",
+        "CANCELLED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "priority": {
+      "type": ["string", "null"]
+    },
+    "parent_task_id": {
+      "type": ["string", "null"]
+    },
+    "permission_level": {
+      "type": "string",
+      "enum": ["L1", "L2", "L3"]
+    },
+    "write_owners": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["at", "to", "by", "reason"],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "from": {
+            "type": ["string", "null"]
+          },
+          "to": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "environment": {
+      "type": "string",
+      "enum": ["dev", "staging", "prod"]
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["workbuddy", "trae", "qoder"]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+schema_version: "1.0.0"
+platform_id: workbuddy
+display_name: WorkBuddy
+adapter_version: "1.0.0"
+core_version_required: ">=1.0.0 <2.0.0"
+core_version_tested: "1.0.0"
+status: ADAPTER_SPEC_READY
+sync_channel: released-tag-only
+initialized: false
+last_updated: "2026-12-24"
+required_files:
+  - capabilities.md
+  - agent-config-guide.md
+  - cto-init-prompt.md
+  - management-roles.yaml
+  - specialist-roles.yaml
+  - project-rules.md
+  - tool-permissions.md
+  - skills-and-experts.md
+  - init-guide.md
+  - update-guide.md
+  - acceptance-test.md
+capabilities:
+  - id: agent-instances
+    name: Agent 实例/角色创建
+    status: TO_VERIFY
+    notes: 本适配层不假设 WorkBuddy 的具体 Agent 创建方式与配置格式；需在平台内确认。
+    verification_method: 在 WorkBuddy 中按 init-guide 第 3 步尝试创建 CTO 角色并记录操作路径与结果。
+  - id: rules-files
+    name: 项目规则文件机制
+    status: TO_VERIFY
+    notes: 规则文件路径、格式、生效范围待平台内确认；本仓库不虚构文件名或语法。
+    verification_method: 在项目工作区放置 project-rules.md 建议内容，确认平台是否加载并影响行为。
+  - id: tool-permissions
+    name: 工具权限粒度控制
+    status: TO_VERIFY
+    notes: 是否可按目录/命令/网络粒度限制工具需确认；不可用时按 tool-permissions.md 的降级方案收紧。
+    verification_method: 检查平台设置中的工具/命令权限选项并记录可用粒度。
+  - id: skills-experts
+    name: Skills / 专家模式
+    status: TO_VERIFY
+    notes: 是否支持可复用技能包或专家角色待确认；仅使用平台实际提供的入口。
+    verification_method: 在平台中查看并记录 Skills/专家模式入口、导入方式与限制。
+  - id: workspace-isolation
+    name: 工作区与分支隔离
+    status: TO_VERIFY
+    notes: 是否支持独立工作区/工作树待确认；不支持时按串行降级。
+    verification_method: 试探创建工作区副本或分支并确认互不干扰。
+  - id: task-persistence
+    name: 任务记录持久化位置
+    status: TO_VERIFY
+    notes: 任务台账存储位置（平台任务列表或项目文件）待确认。
+    verification_method: 在平台中创建一个任务记录并确认可检索、可导出。
+  - id: subagent-delegation
+    name: 子 Agent 委派
+    status: TO_VERIFY
+    notes: 是否支持由 CTO 派生/调用其他 Agent 待确认；不支持时由人工按角色切换承接。
+    verification_method: 尝试从 CTO 调用一个专业角色并记录调用方式与限制。
+  - id: model-parameters
+    name: 模型与上下文配置
+    status: TO_VERIFY
+    notes: 模型选择、上下文长度与并行限制待确认。
+    verification_method: 查看平台模型设置并记录可用参数范围。

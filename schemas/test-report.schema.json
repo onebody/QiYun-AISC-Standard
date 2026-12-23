@@ -1,0 +1,164 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qiyun-aisc-standard/schemas/test-report.schema.json",
+  "title": "QiYun Test Report (JSON)",
+  "description": "测试报告的机器可读结构；与 templates/test-report.md 的字段对应。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_id",
+    "task_id",
+    "project_id",
+    "executed_by",
+    "reviewed_by",
+    "executed_at",
+    "environment",
+    "results",
+    "defects",
+    "overall_result"
+  ],
+  "properties": {
+    "report_id": {
+      "type": "string",
+      "pattern": "^TR-[A-Z0-9-]+$"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "executed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "executed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "commit": {
+      "type": ["string", "null"]
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["os", "runtime", "env_id"],
+      "properties": {
+        "os": {
+          "type": "string"
+        },
+        "runtime": {
+          "type": "string"
+        },
+        "dependencies": {
+          "type": "string"
+        },
+        "env_id": {
+          "type": "string"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "covered_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "not_covered": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "description", "acceptance_criteria", "status"],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "command": {
+            "type": ["string", "null"]
+          },
+          "exit_code": {
+            "type": ["integer", "null"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["PASS", "FAIL", "NOT_RUN", "BLOCKED"]
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "defects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "severity", "description", "status"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["P0", "P1", "P2", "P3"]
+          },
+          "description": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["open", "fixed", "closed"]
+          }
+        }
+      }
+    },
+    "overall_result": {
+      "type": "string",
+      "enum": ["PASS", "PARTIAL", "FAIL"]
+    },
+    "coverage": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

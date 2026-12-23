@@ -1,0 +1,27 @@
+# 审批请求与记录模板
+# 符合 schemas/approval.schema.json
+approval_id: APR-EXAMPLE-001
+protocol_version: "1.0.0"
+task_id: T-EXAMPLE-001
+requested_by: engineering-lead         # 申请人
+requested_at: "2026-12-24T10:30:00+08:00"
+permission_level: L2                  # L1 | L2 | L3
+risk_level: MEDIUM                    # LOW | MEDIUM | HIGH | CRITICAL
+action: "新增依赖库 X 并更新锁文件"     # 拟执行的操作
+scope:
+  - "backend/pom.xml"
+  - "package-lock.json"
+impact: "构建依赖变化；需评估许可证与安全公告"
+environment: dev                      # dev | staging | prod
+rollback_plan:
+  - "回退 pom.xml 与锁文件到上一提交"
+  - "重新构建并运行测试确认恢复"
+rollback_verified: false
+evidence_refs:
+  - "ADR-002"
+  - "测试报告 TR-T-EXAMPLE-001-1"
+conditions: []                        # 审批人附加条件
+reviewed_by: cto                      # 审批人（L2=cto, L3=ceo）
+decision: PENDING                     # APPROVED | REJECTED | APPROVED_WITH_CONDITIONS | PENDING
+decided_at: null
+notes: ""

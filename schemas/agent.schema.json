@@ -1,0 +1,212 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qiyun-aisc-standard/schemas/agent.schema.json",
+  "title": "QiYun Agent Role Definition",
+  "description": "Agent 角色定义 Schema；对应 agents/ 下的 YAML 文件。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "agent_id",
+    "title",
+    "role",
+    "type",
+    "category",
+    "department",
+    "status",
+    "version",
+    "reuse_policy",
+    "mission",
+    "responsibilities",
+    "capability_domains",
+    "tech_stack_tags",
+    "inputs",
+    "outputs",
+    "boundaries",
+    "collaboration",
+    "handoff",
+    "escalation_rule",
+    "prompt_ref",
+    "org_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "agent_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "enum": ["management", "specialist"]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "management",
+        "product",
+        "architecture",
+        "design",
+        "engineering",
+        "qa",
+        "security",
+        "devops",
+        "delivery"
+      ]
+    },
+    "department": {
+      "type": ["string", "null"],
+      "enum": [
+        "product",
+        "architecture",
+        "design",
+        "engineering",
+        "qa",
+        "security",
+        "devops",
+        "delivery",
+        null
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "archived", "proposed"]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "reuse_policy": {
+      "type": "string",
+      "enum": ["global", "project"]
+    },
+    "mission": {
+      "type": "string",
+      "minLength": 1
+    },
+    "responsibilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "capability_domains": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "tech_stack_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "boundaries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed", "forbidden"],
+      "properties": {
+        "allowed": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "forbidden": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "collaboration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reports_to"],
+      "properties": {
+        "reports_to": {
+          "type": ["string", "null"]
+        },
+        "delegates_to": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviews_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["to", "required_record"],
+      "properties": {
+        "to": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_record": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "escalation_rule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prompt_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "org_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
