@@ -2,7 +2,7 @@
 # 与 protocols/qatp.md 第 4 节及 schemas/task.schema.json 的 status 枚举保持一致。
 # 校验脚本会核对三处状态集合一致、迁移目标合法、职责引用有效。
 protocol_version: "1.0.0"
-core_version: "1.0.0"
+core_version: "1.1.0"
 
 terminal_states:
   - DONE

@@ -1,10 +1,10 @@
 # 完整验收测试计划
 
-> 文档编号：VAL-002 | 版本：1.0.0 | 层级：CORE | 适用版本：v1.0.0
+> 文档编号：VAL-002 | 版本：1.1.0 | 层级：CORE | 适用版本：v1.1.0
 
 ## 1. 验收目标
 
-验证 QiYun-AISC-Standard v1.0.0 满足最终验收标准：
+验证 QiYun-AISC-Standard v1.1.0 满足最终验收标准：
 
 1. 核心治理文件完整。
 2. 角色配置完整。
@@ -33,7 +33,7 @@
 | AT-01 | 目录完整性 | `python3 validation/validate.py` | `[PASS] directories` | PASS | 校验输出 |
 | AT-02 | 必需文件 | `python3 validation/validate.py` | `[PASS] required_files` | PASS | 校验输出 |
 | AT-03 | YAML 可解析 | `python3 validation/validate.py` | `[PASS] yaml` | PASS | 校验输出（40 个 YAML） |
-| AT-04 | JSON 可解析 | `python3 validation/validate.py` | `[PASS] json` | PASS | 校验输出（10 个 JSON，含 MANIFEST） |
+| AT-04 | JSON 可解析 | `python3 validation/validate.py` | `[PASS] json` | PASS | 校验输出（12 个 JSON，含 MANIFEST） |
 | AT-05 | JSON Schema 校验 | `python3 validation/validate.py` | `[PASS] schema` | PASS | 校验输出 |
 | AT-06 | Agent ID 唯一与注册一致 | `python3 validation/validate.py` | `[PASS] agent_ids` | PASS | 校验输出 |
 | AT-07 | 任务状态三处一致 | `python3 validation/validate.py` | `[PASS] task_states` | PASS | 校验输出 |
@@ -66,7 +66,7 @@
 
 ## 6. 执行记录
 
-- 执行时间：2026-12-24（Asia/Shanghai）
+- 执行时间：2026-12-26（Asia/Shanghai）
 - 执行命令：`python3 validation/validate.py`、`python3 validation/validate.py --platform workbuddy|trae|qoder`、负向测试（临时删除文件/破坏 JSON 后运行并恢复）
 - 结果：全量校验 PASS（13 组检查全部通过）；三个平台子集校验 PASS；负向测试可检出失败（退出码 1）并在恢复后通过。
 - 结论：**PASS**（平台内 Agent 实例化未执行且不在本仓库范围内；平台能力验证状态为 `TO_VERIFY`，已明确标记）

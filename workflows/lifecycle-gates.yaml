@@ -1,6 +1,6 @@
 # G0-G5 阶段门禁（机器可读）
 # 与 workflows/sdlc-overview.md 保持一致；校验脚本检查 owner 引用有效、必需章节/字段齐全。
-core_version: "1.0.0"
+core_version: "1.1.0"
 
 stages:
   - stage_id: G0

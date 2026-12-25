@@ -3,11 +3,11 @@ platform_id: workbuddy
 display_name: WorkBuddy
 adapter_version: "1.0.0"
 core_version_required: ">=1.0.0 <2.0.0"
-core_version_tested: "1.0.0"
+core_version_tested: "1.1.0"
 status: ADAPTER_SPEC_READY
 sync_channel: released-tag-only
 initialized: false
-last_updated: "2026-12-24"
+last_updated: "2026-12-26"
 required_files:
   - capabilities.md
   - agent-config-guide.md

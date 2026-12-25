@@ -1,6 +1,6 @@
 # 术语表
 
-> 文档编号：DOC-006 | 版本：1.0.0 | 层级：CORE
+> 文档编号：DOC-006 | 版本：1.1.0 | 层级：CORE
 
 | 术语 | 英文/标识 | 定义 |
 | --- | --- | --- |
@@ -28,6 +28,7 @@
 | VERIFIED / ASSUMED | 能力状态 | 已验证 / 假设待验证 |
 | PRD | Product Requirements Document | 产品需求文档 |
 | 交接记录 | handoff note | 任务交接凭证（模板 `templates/handoff-note.md`） |
+| 结构化 Handoff | structured handoff | Agent 间交接强制输出的 JSON 结构（11 个必填字段，Schema `schemas/handoff.schema.json`） |
 | 审批台账 | approval ledger | 审批记录集合（`schemas/approval.schema.json`） |
 | 版本锁定 | version lock | 记录仓库地址、Release、Commit、本地适配版本 |
 | Release 标签 | release tag | `vX.Y.Z`，初始化与更新的唯一合法来源 |

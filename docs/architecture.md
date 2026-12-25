@@ -1,6 +1,6 @@
 # QiYun-AISC-Standard 仓库架构
 
-> 文档编号：DOC-001 | 版本：1.0.0 | 层级：CORE
+> 文档编号：DOC-001 | 版本：1.1.0 | 层级：CORE
 
 ## 1. 定位
 
@@ -29,7 +29,7 @@
 
 1. **平台解耦**：CORE 不依赖任何平台 API、文件格式或路径；平台差异封装在 `platforms/<platform>/`。
 2. **单一事实来源**：角色 ID、任务字段、状态集合、门禁、版本号各只有一处权威定义，其他文档引用它。
-3. **机器可读**：角色（YAML）、状态机（YAML）、门禁（YAML）、任务/审批/报告（JSON Schema）、仓库清单（MANIFEST.json）均可被脚本校验。
+3. **机器可读**：角色（YAML）、状态机（YAML）、门禁（YAML）、任务/审批/报告/结构化 Handoff（JSON Schema）、仓库清单（MANIFEST.json）均可被脚本校验。
 4. **可验证**：`validation/validate.py` 对目录、格式、引用、版本、一致性做自动化校验。
 5. **安全内建**：权限分级（L1/L2/L3）、审批链、最小权限、隔离、证据要求写入标准；明确"提示词不能替代真实权限控制"。
 6. **诚实标注**：未验证的平台能力标记 `TO_VERIFY`，不虚构；未执行的测试标 `NOT_RUN`。
@@ -42,6 +42,7 @@ CEO 目标
   → G0 需求（Product）→ G1 架构（Architecture）→ G2 开发（Engineering）
   → G3 测试（QA）→ G4 审查（QA Director / Security）→ G5 交付（Delivery）
   → 每阶段产出报告与证据（templates/、protocols/reporting-protocol.md）
+  → 角色间交接必须输出结构化 Handoff（protocols/handoff-protocol.md 第 7 节）
   → 审批（governance/approval-policy.md）→ 任务 DONE → 归档（PMO）
 ```
 

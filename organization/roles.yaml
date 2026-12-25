@@ -1,7 +1,7 @@
 # QiYun AI Software Company 角色目录
 # 机器可读的角色主索引；agent 定义文件、平台适配与校验脚本以此为准。
 schema_version: "1.0.0"
-core_version: "1.0.0"
+core_version: "1.1.0"
 
 management_roles:
   - role_id: cto

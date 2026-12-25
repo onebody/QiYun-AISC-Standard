@@ -1,10 +1,14 @@
 # Git 初始化与远程推送说明
 
-> 文档编号：DOC-004 | 版本：1.0.0 | 层级：CORE
+> 文档编号：DOC-004 | 版本：1.1.0 | 层级：CORE
 
 ## 1. 当前状态
 
-本仓库交付时**未创建远程仓库、未推送任何代码**（需 CEO 确认后才能外部发布）。以下命令供负责人在确认后手动执行。
+本仓库已发布至公开仓库：`https://github.com/onebody/QiYun-AISC-Standard`。
+
+- 当前最新 Release：`v1.1.0`（历史标签 `v1.0.0` 保留且不可移动）
+- 发布页：`https://github.com/onebody/QiYun-AISC-Standard/releases`
+- 以下命令用于新环境初始化与后续版本发布；对外发布仍需 CEO 明确批准（L3）。
 
 ## 2. 本地 Git 初始化
 
@@ -13,7 +17,7 @@ cd QiYun-AISC-Standard
 git init
 git add .
 git status
-git commit -m "chore(release): initial QiYun-AISC-Standard v1.0.0"
+git commit -m "chore(release): QiYun-AISC-Standard v1.1.0"
 ```
 
 > 仓库已包含 `.gitignore`（排除本地临时文件、密钥类文件与 Python 缓存）。
@@ -21,9 +25,9 @@ git commit -m "chore(release): initial QiYun-AISC-Standard v1.0.0"
 ## 3. 创建发布标签
 
 ```bash
-git tag -a v1.0.0 -m "QiYun-AISC-Standard v1.0.0: 组织治理/标准/QATP/三平台适配"
+git tag -a v1.1.0 -m "QiYun-AISC-Standard v1.1.0: 结构化 Handoff + Trae 使用案例"
 git tag -l 'v*'
-git rev-parse 'v1.0.0^{commit}'
+git rev-parse 'v1.1.0^{commit}'
 ```
 
 标签为不可变的版本锁定依据；平台初始化与更新只使用标签。
@@ -36,7 +40,7 @@ git rev-parse 'v1.0.0^{commit}'
 git remote add origin <私有仓库地址>
 git branch -M main
 git push -u origin main
-git push origin v1.0.0
+git push origin v1.1.0
 ```
 
 ### 4.2 公开仓库（L3：必须 CEO 明确批准）
@@ -59,8 +63,9 @@ git push origin v1.0.0
 1. 修改标准并更新 `VERSION`（MAJOR/MINOR/PATCH）、`CHANGELOG.md`。
 2. 重新生成 `MANIFEST.json`：`python3 validation/generate_manifest.py`。
 3. 运行 `python3 validation/validate.py` 必须通过。
-4. 提交并打标签 `vX.Y.Z`。
-5. 按 `standards/sync-and-update-standard.md` 通知各平台同步；如 `CHANGELOG.md` 标注"需要平台重新初始化"，平台按 `update-guide.md` 执行。
+4. 提交并打标签 `vX.Y.Z`，推送到 `main` 与标签。
+5. 在 GitHub 创建 Release（标题、变更说明来自 `CHANGELOG.md`，可附自动生成的源码归档）。
+6. 按 `standards/sync-and-update-standard.md` 通知各平台同步；如 `CHANGELOG.md` 标注"需要平台重新初始化"，平台按 `update-guide.md` 执行。
 
 ## 7. 回滚
 

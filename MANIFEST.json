@@ -2,9 +2,9 @@
   "schema_version": "1.0.0",
   "name": "QiYun-AISC-Standard",
   "description": "QiYun AI Software Company 公共标准仓库（WorkBuddy / Trae Code / Qoder 的唯一公共标准源）",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "protocol_version": "1.0.0",
-  "generated_at": "2026-12-24T00:00:00+08:00",
+  "generated_at": "2026-12-26T00:08:40+08:00",
   "layers": [
     "CORE",
     "PLATFORM",
@@ -129,7 +129,7 @@
       "purpose": "Qoder 平台适配"
     }
   ],
-  "file_count": 160,
+  "file_count": 163,
   "files": [
     {
       "path": ".gitignore",
@@ -139,19 +139,19 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "4c4444edd98278da563833a34ee1624a99633899e69eed015d04889f5c48d011",
+      "sha256": "e30e3ecd7be834532cc2d3581b13b07a8538e4817af332f7ebc8083e3422b92b",
       "layer": "CORE",
       "category": "root"
     },
     {
       "path": "README.md",
-      "sha256": "4f578102ce56da8a90843c8f564615c65f4f26c82eb8cbe071049ff08311010c",
+      "sha256": "14d747eb79f63ebd8fe925b9563092dd749dc472357b35e075931d5c806712fc",
       "layer": "CORE",
       "category": "root"
     },
     {
       "path": "VERSION",
-      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+      "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
       "layer": "CORE",
       "category": "root"
     },
@@ -283,7 +283,7 @@
     },
     {
       "path": "agents/registry.yaml",
-      "sha256": "150f817da96c508b1e3d6326ed7977183ffcfc194fd5067fd888b86c7d47cca1",
+      "sha256": "532c07266fcddef9a8c40aacc8f3c04f66e41c546bf0ec8cf7f4a76bb7b8aacb",
       "layer": "CORE",
       "category": "agents"
     },
@@ -295,37 +295,37 @@
     },
     {
       "path": "docs/architecture.md",
-      "sha256": "726d893b9a3630a576ddb01a8b16b0c8c86c0d71204a2f06109ec3fbcbda76f7",
+      "sha256": "e80e03a306192e25d7955595d4e5a199c6c64023415e222e395cab8f7aa771e1",
       "layer": "CORE",
       "category": "docs"
     },
     {
       "path": "docs/directory-guide.md",
-      "sha256": "25233d9d1e4d63ae3b6de725597458c272a83894fab40c9c3a0a5ab059f64e98",
+      "sha256": "5a5e460e395b5dbeec19c5f848053aa7643274fdfa34a9593fd8de56daa16600",
       "layer": "CORE",
       "category": "docs"
     },
     {
       "path": "docs/getting-started.md",
-      "sha256": "f9da98397660eec01c5c90ad4775ed3ba5506bf2293833fd0cd69fc776323e02",
+      "sha256": "848f8270b39474aea61e7dba74513fce76d45eacae0a14d5df0b22797b8eb473",
       "layer": "CORE",
       "category": "docs"
     },
     {
       "path": "docs/git-and-release.md",
-      "sha256": "f4b11f3e2292e3de06ff4509c7ea79a4635532a4213dbb05dc0ca1a782aae835",
+      "sha256": "ae4efce17ee78ba778c7a98700ff670dcf42ce45e987d2e4bad11b14a5e34fb3",
       "layer": "CORE",
       "category": "docs"
     },
     {
       "path": "docs/glossary.md",
-      "sha256": "545931ff1b4e2ad1849c49a3012bf99d84e047146e3e3a1556c5b8fc6778916c",
+      "sha256": "6d9f7d93adeb6cd7688da46bd30266a6b12be82c6f5d53688fd1cfc6dfbcda3e",
       "layer": "CORE",
       "category": "docs"
     },
     {
       "path": "examples/README.md",
-      "sha256": "9f9f28bbfb24f30defdf0c22cd6fcf56abbf9c4ef836330b5c412cf9432dd381",
+      "sha256": "a747f1b1205c8eb537bf9adaa384a3963331d822cc363d1a17dbe014a2ab066d",
       "layer": "CORE",
       "category": "examples"
     },
@@ -342,8 +342,14 @@
       "category": "examples"
     },
     {
+      "path": "examples/example-handoff.json",
+      "sha256": "fd6987fb8a0f4c35ca2d74bd9d40ced35b5d8fce0184b6d69b9892f52d192e3e",
+      "layer": "CORE",
+      "category": "examples"
+    },
+    {
       "path": "examples/example-platform-init-record.yaml",
-      "sha256": "2a2358e64cbd91e0f53b0bce64c6b0348cb2c56c9b49d5f324350998fa3c354c",
+      "sha256": "ab39f8e1913ff2019e3c635d5d72985b8db9c924d90aa9be76f56c89fdc79c9c",
       "layer": "CORE",
       "category": "examples"
     },
@@ -356,6 +362,12 @@
     {
       "path": "examples/example-test-report.json",
       "sha256": "2244e64b11881dbd877bc717d66bda8b3c17f899b878024d25288b5a34c9e348",
+      "layer": "CORE",
+      "category": "examples"
+    },
+    {
+      "path": "examples/trae-usage-case.md",
+      "sha256": "fa65f36f2bfe55d664e2da97d3ae96203e288acfda0d8877814c1a77d430c239",
       "layer": "CORE",
       "category": "examples"
     },
@@ -409,7 +421,7 @@
     },
     {
       "path": "organization/departments.yaml",
-      "sha256": "334fecbb5ba8263a5f58f18094a110b34197eb5a6a292ecd5c74a2a48e319f51",
+      "sha256": "b6e9be65bc783e65ccdfe9bb39a9ccaddca698ef5acae2c3017ac28e7e4317c0",
       "layer": "CORE",
       "category": "organization"
     },
@@ -427,7 +439,7 @@
     },
     {
       "path": "organization/roles.yaml",
-      "sha256": "e8dd780b36f521988d30087fc3d5f81195376458edd18edcc5b1001a985eae32",
+      "sha256": "1835829f9a602aa92f5d4cf59c9ed5b617b7cefbd279d65607338942bf455260",
       "layer": "CORE",
       "category": "organization"
     },
@@ -451,13 +463,13 @@
     },
     {
       "path": "platforms/qoder/capabilities.md",
-      "sha256": "04ac6dc6c469aab4f969b97bbacfec46b06641662b50ae33757e4fa66df0d125",
+      "sha256": "3fbfb68c899ef561e64a17ab7718f339fd594abf72fd89cc6068dd49e2481760",
       "layer": "PLATFORM",
       "category": "platform:qoder"
     },
     {
       "path": "platforms/qoder/cto-init-prompt.md",
-      "sha256": "4b0350d901e4122f7572336af87a2b38e49ec3988c8672cae489a68252de4122",
+      "sha256": "b7c2d30e410161b0c48ba302b2e5762f5a734b5dbf0abf7a356b794697401ffd",
       "layer": "PLATFORM",
       "category": "platform:qoder"
     },
@@ -469,13 +481,13 @@
     },
     {
       "path": "platforms/qoder/management-roles.yaml",
-      "sha256": "128c27f41bb94e0ee2c3b8697537fd91eea2521998e0f1b8b9c020ae25865993",
+      "sha256": "5bd6e3ecf46dd3a3c36ef68a1f54017b36084f85bb66df6d42530ea41be4b6d5",
       "layer": "PLATFORM",
       "category": "platform:qoder"
     },
     {
       "path": "platforms/qoder/platform.yaml",
-      "sha256": "4b47e29aa7b92e20736231019c4852bd4a4e18bb15a5991889a144461804e7a9",
+      "sha256": "817d5830deb52fdbfa19172ad90c6bd2c8bb2922e0140a78685094b065c2adc5",
       "layer": "PLATFORM",
       "category": "platform:qoder"
     },
@@ -493,7 +505,7 @@
     },
     {
       "path": "platforms/qoder/specialist-roles.yaml",
-      "sha256": "a62957795f380e78ba89436f285831ef3aecad186c380bca1e35d8c57971db0a",
+      "sha256": "ceeeba0c6059b9fbbe8d5e5da342c183b5e976f6e2f82d613313635e0e635214",
       "layer": "PLATFORM",
       "category": "platform:qoder"
     },
@@ -523,13 +535,13 @@
     },
     {
       "path": "platforms/trae/capabilities.md",
-      "sha256": "3e0eb160935d5ea6089730a251df15b9c78a37db14483e52577f493226514eda",
+      "sha256": "58ddc66278918eaf75ef1048b8e49b983025fc3ee7fee70fdb88542db0c757bc",
       "layer": "PLATFORM",
       "category": "platform:trae"
     },
     {
       "path": "platforms/trae/cto-init-prompt.md",
-      "sha256": "775b387dc7df213fa749fc8439209d842e20ea56b1ec7efa9afad8f97ae536df",
+      "sha256": "6eb82fd8380a4f462132696e7410f7e477ba266c6403e0216c0f643429205e08",
       "layer": "PLATFORM",
       "category": "platform:trae"
     },
@@ -541,13 +553,13 @@
     },
     {
       "path": "platforms/trae/management-roles.yaml",
-      "sha256": "26eff83e94ba13458425f6f6be825dce808729916b36368b39890308a58d5bbd",
+      "sha256": "958924cff09f1100c45ca8949da7f6e360d199dc22927db802116745aca376d5",
       "layer": "PLATFORM",
       "category": "platform:trae"
     },
     {
       "path": "platforms/trae/platform.yaml",
-      "sha256": "ff17cf873f493870960be8a963463275979aaf6529c7e0aa86b189b6df73b765",
+      "sha256": "f106d59277e134db9dcb1a7ca7123203a513b502f7b6c8ef95ab5513f27732a6",
       "layer": "PLATFORM",
       "category": "platform:trae"
     },
@@ -565,7 +577,7 @@
     },
     {
       "path": "platforms/trae/specialist-roles.yaml",
-      "sha256": "532b523b9fca6000a5f5ff725e9680102bdbe67bfbcd38d3022d5d67e8ccd100",
+      "sha256": "19fd0b8ec7c7beb0a7242ba4871038a6bc33e9126ff0ee8400fa6ed0b38dea1a",
       "layer": "PLATFORM",
       "category": "platform:trae"
     },
@@ -595,13 +607,13 @@
     },
     {
       "path": "platforms/workbuddy/capabilities.md",
-      "sha256": "f03a11966642e59ea37985ea359fa53eaa6fcc5dc5d54aa7a3bf9b8a4692b76a",
+      "sha256": "873798812ad59f704ac8f0b7f68d5390f26bfab2d3092049818c01a4fc8d89cb",
       "layer": "PLATFORM",
       "category": "platform:workbuddy"
     },
     {
       "path": "platforms/workbuddy/cto-init-prompt.md",
-      "sha256": "7ad4844e6c19d798bf861abb1dd6ef4173aeb829ee07e23f54fde5cd0aef59a9",
+      "sha256": "b3488a94d7443e5bb639331d0b1aedc73e7047b85b4f629e79b413fb19db2d40",
       "layer": "PLATFORM",
       "category": "platform:workbuddy"
     },
@@ -613,13 +625,13 @@
     },
     {
       "path": "platforms/workbuddy/management-roles.yaml",
-      "sha256": "d9a93c3409c92c3e9060420a6151220f35d5d1a1e4c6ea609b0bc1ca41addb1c",
+      "sha256": "397bc464e8182b9878834f983800e1493d402d080516c8e27b681b0439c55eed",
       "layer": "PLATFORM",
       "category": "platform:workbuddy"
     },
     {
       "path": "platforms/workbuddy/platform.yaml",
-      "sha256": "eb2ac8563a1044d5c76b006b6a023d0cc123fcd98524ef357793f512a087f8ad",
+      "sha256": "0c1276b66b8c1f6670f83e9ee0cf02ddadbe41e8e13cb6dd05650ed4ea8974bd",
       "layer": "PLATFORM",
       "category": "platform:workbuddy"
     },
@@ -637,7 +649,7 @@
     },
     {
       "path": "platforms/workbuddy/specialist-roles.yaml",
-      "sha256": "5f1780a561d5434a7f6cb4b037c27bfcdb14a8b7305b326299a91d4f850875e4",
+      "sha256": "d990b0d256552dd178802eeaf3e6db7b88fee1cb9c09f3b9e896c7b6a02fe981",
       "layer": "PLATFORM",
       "category": "platform:workbuddy"
     },
@@ -841,7 +853,7 @@
     },
     {
       "path": "protocols/handoff-protocol.md",
-      "sha256": "79003992db68d711b0e06a40f19c4102e61d8bc47319f584976415c4bed6a6db",
+      "sha256": "3583218bcaf2e68331f39a75902e02cc25c8fbef94da2dc1d8d2e806331685f0",
       "layer": "CORE",
       "category": "protocols"
     },
@@ -859,7 +871,7 @@
     },
     {
       "path": "protocols/task-state-machine.yaml",
-      "sha256": "d22a4cc751516785931d34bc48a8ee841bd7061a69da8181b321db5b6d1a28c0",
+      "sha256": "d7c560fa21540423dfa2da3af8721cd7f5d3e5162b934a49ba63a1d6653900ef",
       "layer": "CORE",
       "category": "protocols"
     },
@@ -872,6 +884,12 @@
     {
       "path": "schemas/approval.schema.json",
       "sha256": "511ba35622a54b69eb35078e2b683f6dc39bb69ef038af548afdc7fa84251deb",
+      "layer": "CORE",
+      "category": "schemas"
+    },
+    {
+      "path": "schemas/handoff.schema.json",
+      "sha256": "3a8584510f2647bb6791229ae7fbd8ecb15733e03bac4a22abd382278f33b5d8",
       "layer": "CORE",
       "category": "schemas"
     },
@@ -973,7 +991,7 @@
     },
     {
       "path": "templates/handoff-note.md",
-      "sha256": "f698dec22226617ba54d032be76689163bc7bd864fe67408b9ad94c1cb631f0c",
+      "sha256": "42137aba4daa78c1ee99f4bf58a470d518d6789e13faca7b23e6fca13869e6d2",
       "layer": "CORE",
       "category": "templates"
     },
@@ -1009,13 +1027,13 @@
     },
     {
       "path": "validation/acceptance-test-plan.md",
-      "sha256": "803059a18f43465c0a07db9080a5802c1d841068529410ddfc75120d9d9689fc",
+      "sha256": "0a2a458675e31139aac0ddfb1d0e8b0f22b4cce7c2d973f2c80b8576f27ff308",
       "layer": "CORE",
       "category": "validation"
     },
     {
       "path": "validation/checks.md",
-      "sha256": "b6f1e7e57c50749838c2b9c7fcdb3d811c01a33cb552c1e1847f4a93830279fe",
+      "sha256": "9cf00369b3c07c24876dc26c473d0432442ddc6d4c5c4361a5080b9dcd5b725b",
       "layer": "CORE",
       "category": "validation"
     },
@@ -1027,7 +1045,7 @@
     },
     {
       "path": "validation/validate.py",
-      "sha256": "f744a093c4647ccd8ddf7ab485293ded2601fa2a1c94db2260266b03a889b602",
+      "sha256": "3e318abbeee9c1b45a886e4728e91fc890530d9fc7021c17b5b9bf7fbe3aea04",
       "layer": "CORE",
       "category": "validation"
     },
@@ -1039,7 +1057,7 @@
     },
     {
       "path": "workflows/lifecycle-gates.yaml",
-      "sha256": "1fb499e18d328a5f8cd3bb647178926c90f9b83d517cc3385789ab5a4879e1a2",
+      "sha256": "420980433f347cb6da6015cbd9eb3fe8df53e5f283311f22090e6e3d6bc46252",
       "layer": "CORE",
       "category": "workflows"
     },

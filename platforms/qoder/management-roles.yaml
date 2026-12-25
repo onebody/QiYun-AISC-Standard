@@ -1,6 +1,6 @@
 # Qoder 平台管理角色配置（仅引用 CORE，不修改角色边界）
 platform_id: qoder
-core_version: "1.0.0"
+core_version: "1.1.0"
 adapter_version: "1.0.0"
 instance_naming: "qoder-{{project_id}}-<agent_id>"
 notes: "常驻管理角色全局唯一、按需调用；复用不重建。"

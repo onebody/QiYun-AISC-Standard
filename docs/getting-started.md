@@ -1,6 +1,6 @@
 # 初始化指南（Getting Started）
 
-> 文档编号：DOC-003 | 版本：1.0.0 | 层级：CORE
+> 文档编号：DOC-003 | 版本：1.1.0 | 层级：CORE
 
 ## 1. 适用对象
 
@@ -33,13 +33,13 @@ python3 -m pip install pyyaml jsonschema
 git init                       # 仅首次需要，见 docs/git-and-release.md
 git fetch --tags               # 若已配置远程
 git tag -l 'v*'                # 查看可用发布标签
-git rev-parse 'v1.0.0^{commit}'  # 取得 Commit
+git rev-parse 'v1.1.0^{commit}'  # 取得 Commit
 ```
 
 记录四项（写入项目初始化记录，模板 `templates/project-init.md`）：
 
 - 公共仓库地址（`core_repo_url`）
-- Release 标签（`core_release`，如 `v1.0.0`）
+- Release 标签（`core_release`，如 `v1.1.0`）
 - Git Commit（`core_commit`，40 位）
 - 本地适配版本（`adapter_version`，来自 `platforms/<platform>/platform.yaml`）
 
@@ -79,4 +79,5 @@ git rev-parse 'v1.0.0^{commit}'  # 取得 Commit
 | 想新增角色 | 遵循 `agents/README.md`，先改 CORE 并校验通过，再在平台实例化 |
 | 平台规则与 CORE 冲突 | 以 CORE 为准；向 CORE 提变更请求，不得在平台层绕过 |
 | 需要升级 CORE 版本 | 按 `platforms/<platform>/update-guide.md` 执行并重跑验收测试 |
+| 想快速看端到端案例 | 按 `examples/trae-usage-case.md` 在 Trae Code 中跑通初始化 + QATP 任务 G0-G5 交付 |
 | 想发布本仓库 | 按 `governance/change-control.md`、`standards/versioning-standard.md`、`docs/git-and-release.md`；对外发布需 CEO 批准 |

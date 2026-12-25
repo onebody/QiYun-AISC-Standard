@@ -144,6 +144,7 @@ SCHEMA_FILES = [
     "schemas/agent.schema.json",
     "schemas/approval.schema.json",
     "schemas/test-report.schema.json",
+    "schemas/handoff.schema.json",
     "schemas/platform-manifest.schema.json",
     "schemas/manifest.schema.json",
 ]
@@ -153,8 +154,10 @@ EXAMPLE_FILES = [
     "examples/example-task.json",
     "examples/example-approval.json",
     "examples/example-test-report.json",
+    "examples/example-handoff.json",
     "examples/example-agent.yaml",
     "examples/example-platform-init-record.yaml",
+    "examples/trae-usage-case.md",
 ]
 
 VALIDATION_FILES = [
@@ -374,6 +377,7 @@ def check_schemas(report: Report, json_docs: dict[str, Any], yaml_docs: dict[str
         ("task.schema.json", "examples/example-task.json"),
         ("approval.schema.json", "examples/example-approval.json"),
         ("test-report.schema.json", "examples/example-test-report.json"),
+        ("handoff.schema.json", "examples/example-handoff.json"),
     ]
     for schema_name, target in pairs_json:
         if target not in json_docs:
@@ -832,6 +836,25 @@ def check_conflicts(report: Report) -> None:
     for pid in PLATFORM_IDS:
         cap = (ROOT / f"platforms/{pid}/capabilities.md").read_text(encoding="utf-8")
         report.add("conflicts", f"{pid}: capabilities.md 说明 TO_VERIFY 语义", "TO_VERIFY" in cap and "不得虚构" in cap)
+
+    # 结构化 Handoff 字段与模板同步
+    handoff_text = (ROOT / "protocols/handoff-protocol.md").read_text(encoding="utf-8")
+    for field in (
+        "task_id",
+        "phase",
+        "status",
+        "goal",
+        "facts",
+        "pending_todos",
+        "artifacts",
+        "risk_and_block",
+        "handoff_to",
+        "handoff_from",
+        "instruction_for_receiver",
+    ):
+        report.add("conflicts", f"交接协议含结构化字段 {field}", field in handoff_text)
+    handoff_template = (ROOT / "templates/handoff-note.md").read_text(encoding="utf-8")
+    report.add("conflicts", "交接模板含结构化 JSON Handoff", '"instruction_for_receiver"' in handoff_template and '"risk_and_block"' in handoff_template)
 
 
 # ---------------------------------------------------------------------------

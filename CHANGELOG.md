@@ -2,6 +2,23 @@
 
 本文件记录 QiYun-AISC-Standard 的所有版本变更。格式遵循 `governance/change-control.md` 与 `standards/versioning-standard.md`：每条记录包含变更版本、变更时间、变更原因、变更文件、兼容性影响、是否需要平台重新初始化。
 
+## [1.1.0] - 2026-12-26
+
+- **变更版本**：1.1.0（MINOR，向后兼容新增；QATP 协议版本保持 1.0.0）
+- **变更时间**：2026-12-26
+- **变更原因**：新增 Agent 间结构化 Handoff 强制规范与 Trae Code 使用案例，补全交接协议、模板、Schema、示例与自动校验。
+- **变更文件**：
+  - 交接规范 `protocols/handoff-protocol.md`：新增第 7 节结构化 Handoff（强制触发条件、11 个必填字段、输出格式约束、禁止事项）
+  - 模板 `templates/handoff-note.md`：新增第 9 节结构化 JSON Handoff 模板
+  - Schema `schemas/handoff.schema.json`（新增）
+  - 示例 `examples/example-handoff.json`（新增）、`examples/trae-usage-case.md`（新增 Trae Code 使用案例）、`examples/README.md`
+  - 校验 `validation/validate.py`、`validation/checks.md`、`validation/acceptance-test-plan.md`
+  - 版本与说明 `VERSION`、`CHANGELOG.md`、`MANIFEST.json`、`README.md`、`docs/directory-guide.md`、`docs/git-and-release.md`、`docs/getting-started.md`、`docs/glossary.md`
+  - 版本引用 `organization/roles.yaml`、`agents/registry.yaml`、`protocols/task-state-machine.yaml`、`workflows/lifecycle-gates.yaml`、`platforms/*/platform.yaml`、`platforms/*/management-roles.yaml`、`platforms/*/specialist-roles.yaml`、`platforms/*/cto-init-prompt.md`、`platforms/*/capabilities.md`
+- **兼容性影响**：non-breaking；新增结构化 Handoff 为 Agent 间交接强制格式，既有任务单结构、角色 ID、任务状态机与审批分级不变。
+- **是否需要平台重新初始化**：no（平台适配版本保持 1.0.0，`core_version_tested` 更新为 1.1.0；平台按 `platforms/<platform>/update-guide.md` 同步即可）
+- **校验**：`python3 validation/validate.py` 全量通过（13 组检查全部 PASS）。
+
 ## [1.0.0] - 2026-12-24
 
 - **变更版本**：1.0.0（首个正式版本，CORE 1.0.0）

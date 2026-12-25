@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qiyun-aisc-standard/schemas/handoff.schema.json",
+  "title": "QiYun Structured Handoff",
+  "description": "Agent 之间结构化交接（Handoff）记录 Schema。字段与 protocols/handoff-protocol.md 第 7 节保持一致。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "phase",
+    "status",
+    "goal",
+    "facts",
+    "pending_todos",
+    "artifacts",
+    "risk_and_block",
+    "handoff_to",
+    "handoff_from",
+    "instruction_for_receiver"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]*$"
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "running", "completed", "blocked", "approved", "rejected"]
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "pending_todos": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "risk_and_block": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "handoff_to": {
+      "type": "string",
+      "minLength": 1
+    },
+    "handoff_from": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instruction_for_receiver": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

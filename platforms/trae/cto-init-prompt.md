@@ -1,6 +1,6 @@
 # Trae Code CTO 初始化提示词
 
-> prompt_id: PROMPT-TRAE-CTO-INIT | version: 1.0.0 | 层级: PLATFORM | platform: trae | core_version: 1.0.0
+> prompt_id: PROMPT-TRAE-CTO-INIT | version: 1.0.0 | 层级: PLATFORM | platform: trae | core_version: 1.1.0
 
 ## 使用方式
 

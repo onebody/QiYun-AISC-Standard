@@ -1,7 +1,7 @@
 # WorkBuddy 平台专业角色配置
 # 按需创建：仅实例化有任务支撑的角色；可扩展新角色（见 agents/README.md）。
 platform_id: workbuddy
-core_version: "1.0.0"
+core_version: "1.1.0"
 adapter_version: "1.0.0"
 instance_naming: "workbuddy-{{project_id}}-<agent_id>"
 status_note: "所有条目的平台创建方式为 TO_VERIFY；CORE 定义与提示词引用为已确认。"

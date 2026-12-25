@@ -1,6 +1,6 @@
 # 任务交接协议
 
-> 文档编号：PRT-002 | 版本：1.0.0 | 层级：CORE
+> 文档编号：PRT-002 | 版本：1.1.0 | 层级：CORE
 
 ## 1. 适用场景
 
@@ -16,6 +16,8 @@
 4. **边界清晰**：写明下一步的 `allowed_scope` 与 `forbidden_scope`。
 
 ## 3. 交接记录必填字段
+
+Agent 之间发生任务转交、子任务回传、阶段移交或暂停移交给人时，必须同时输出第 7 节的结构化 JSON Handoff；本节 Markdown 字段用于人读记录与归档。
 
 模板见 `templates/handoff-note.md`，包含：
 
@@ -54,3 +56,46 @@
 ## 6. 交接失败处理
 
 接手方发现信息缺失或证据不可复核且移交方无法补齐时，上报 CTO；由 CTO 决定补充责任人或重新分配。超时仍无进展按 `governance/agent-lifecycle.md` 第 8 节处理。
+
+## 7. 结构化 Handoff（Agent 间交接强制）
+
+### 7.1 强制触发条件
+
+只要发生以下任意场景，必须输出结构化 handoff，禁止自由文本直接交接：
+
+1. 当前 Agent 无法独立完成，委派给另一个 Agent。
+2. 子 Agent 完成任务，把结果交回给主调度。
+3. 任务阶段性完成，移交下一角色继续处理。
+4. 需要人工审批、确认、补充信息，把任务暂停移交给人。
+
+### 7.2 必填字段（缺一不可）
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `task_id` | string | 全局唯一任务标识（符合 QATP `task_id` 规则） |
+| `phase` | string | 当前阶段名称（如 `G2→G3`） |
+| `status` | enum | `pending` / `running` / `completed` / `blocked` / `approved` / `rejected` |
+| `goal` | string | 原始目标，不能丢失 |
+| `facts` | array<string> | 已确认、不可推翻的事实清单（结论、已校验数据、约定） |
+| `pending_todos` | array<string> | 接下来待执行任务列表 |
+| `artifacts` | array<string> | 产物引用列表（文件、日志、输出、链接、版本） |
+| `risk_and_block` | array<string> | 风险、卡点、需要确认项 |
+| `handoff_to` | string | 接收方（Agent 名称 / `human`） |
+| `handoff_from` | string | 发送方 |
+| `instruction_for_receiver` | string | 给接收方的明确指引，不让接收方猜意图 |
+
+机器可读 Schema：`schemas/handoff.schema.json`；合法示例：`examples/example-handoff.json`；人读模板：`templates/handoff-note.md` 第 9 节。
+
+### 7.3 输出格式约束
+
+1. 优先输出 JSON 结构包裹 handoff，前面可附少量自然语言说明。
+2. 不允许把事实、待办、产物揉成一大段散文。
+3. 接收方拿到后必须先解析这份 handoff，继承全部 `facts`，不得遗忘既有决策。
+4. 格式不合法时，接收方应拒绝继续推进，要求重新输出合规 handoff。
+
+### 7.4 禁止事项
+
+- 禁止隐式交接、只丢结果不带上下文。
+- 禁止覆盖、篡改已写入 `facts` 的确认结论。
+- 禁止省略 `artifacts` 引用。
+- 禁止在 handoff 中夹带无关闲聊。

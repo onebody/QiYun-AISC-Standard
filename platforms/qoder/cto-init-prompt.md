@@ -1,6 +1,6 @@
 # Qoder CTO 初始化提示词
 
-> prompt_id: PROMPT-QODER-CTO-INIT | version: 1.0.0 | 层级: PLATFORM | platform: qoder | core_version: 1.0.0
+> prompt_id: PROMPT-QODER-CTO-INIT | version: 1.0.0 | 层级: PLATFORM | platform: qoder | core_version: 1.1.0
 
 ## 使用方式
 

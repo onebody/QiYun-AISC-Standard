@@ -1,10 +1,10 @@
 # 示例：平台初始化记录 / 版本锁定记录（模板来源：templates/project-init.md）
 platform: workbuddy
 core_repo_url: "https://example.invalid/qiyun/QiYun-AISC-Standard.git"
-core_release: "v1.0.0"
+core_release: "v1.1.0"
 core_commit: "0000000000000000000000000000000000000000"
 adapter_version: "1.0.0"
-core_version_tested: "1.0.0"
+core_version_tested: "1.1.0"
 initialized_at: "2026-12-24T00:00:00+08:00"
 initialized_by: "operator-example"
 sync_policy: released-tag-only

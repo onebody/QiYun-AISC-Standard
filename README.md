@@ -1,7 +1,7 @@
 # QiYun-AISC-Standard
 
 > QiYun AI Software Company — Standard Repository
-> 版本：`1.0.0` ｜ QATP 协议版本：`1.0.0` ｜ 层级：CORE ｜ 适用平台：WorkBuddy / Trae Code / Qoder
+> 版本：`1.1.0` ｜ QATP 协议版本：`1.0.0` ｜ 层级：CORE ｜ 适用平台：WorkBuddy / Trae Code / Qoder
 
 ## 1. 定位
 
@@ -23,6 +23,9 @@ python3 validation/validate.py
 #    platforms/workbuddy/init-guide.md
 #    platforms/trae/init-guide.md
 #    platforms/qoder/init-guide.md
+
+# 4) Trae Code 端到端使用案例（初始化 + QATP 任务 G0-G5 交付 + 操作员验收）
+#    examples/trae-usage-case.md
 ```
 
 依赖安装：`python3 -m pip install pyyaml jsonschema`
@@ -42,7 +45,7 @@ QiYun-AISC-Standard/
 ├── templates/       # 模板：任务、PRD、ADR、审批、交接、各类报告等 11 份
 ├── schemas/         # JSON Schema：task / agent / approval / test-report / platform-manifest / manifest
 ├── platforms/       # 三平台适配：workbuddy / trae / qoder（各 12 文件）
-├── examples/        # 合法示例文件
+├── examples/        # 合法示例文件与 Trae 使用案例
 ├── validation/      # 自动校验脚本、校验项说明、验收测试计划
 └── docs/            # 架构、目录、初始化指南、Git/发布、术语表
 ```
@@ -57,6 +60,7 @@ QiYun-AISC-Standard/
 | 权限与审批 | `governance/security-and-permissions.md`、`governance/approval-policy.md` | L1 常规 / L2 CTO / L3 CEO；提示词不能替代真实权限控制 |
 | 动态 Agent 管理 | `governance/agent-lifecycle.md`、`agents/registry.yaml` | DISCOVER→REUSE→CREATE→ASSIGN→EXECUTE→VERIFY→ARCHIVE→RELEASE，按需建，禁形式主义 |
 | QATP 任务协议 | `protocols/qatp.md`、`protocols/task-state-machine.yaml`、`schemas/task.schema.json` | 17 必填字段、14 状态、进入/退出条件与责任人 |
+| 任务交接 | `protocols/handoff-protocol.md`、`templates/handoff-note.md`、`schemas/handoff.schema.json` | Agent 间交接强制输出结构化 JSON Handoff（11 个必填字段） |
 | 研发生命周期 | `workflows/sdlc-overview.md`、`workflows/lifecycle-gates.yaml` | G0 需求 → G1 架构 → G2 开发 → G3 集成测试 → G4 独立审查 → G5 交付验收 |
 | 质量标准 | `standards/quality-gates.md` | 8 项门禁（QG-01..08）、缺陷 P0-P3、测试报告必含环境/命令/退出码/结果 |
 | 提示词 | `prompts/`（29 份）、`standards/prompt-engineering-standard.md` | 统一 10 章节结构；含提示词注入防护与禁止事项 |
@@ -79,11 +83,11 @@ python3 validation/generate_manifest.py        # 刷新 MANIFEST.json（文件/�
 - 校验结果：**PASS**（13 组检查全部通过；详见验收测试计划执行记录）
 - 未验证事项：三个平台的平台特异性能力均标记 `TO_VERIFY`（见各 `platforms/<platform>/capabilities.md`），需在平台内按 `acceptance-test.md` 实测后更新 `platform.yaml` 状态
 - 未执行事项：平台内 Agent 实例化（不在本仓库范围内，等待操作员按 `init-guide.md` 执行）
-- 外部发布：未创建远程仓库、未推送任何代码；对外发布需 CEO 明确批准（见 [docs/git-and-release.md](docs/git-and-release.md)）
+- 外部发布：已发布至公开仓库 `https://github.com/onebody/QiYun-AISC-Standard`，当前最新 Release 为 `v1.1.0`（见 [docs/git-and-release.md](docs/git-and-release.md)）
 
 ## 7. 版本与发布
 
-- 版本源：`VERSION`（当前 `1.0.0`）；变更记录：`CHANGELOG.md`；文件清单：`MANIFEST.json`
+- 版本源：`VERSION`（当前 `1.1.0`）；变更记录：`CHANGELOG.md`；文件清单：`MANIFEST.json`
 - 发布流程：修改 → 更新 `VERSION`/`CHANGELOG.md` → `python3 validation/generate_manifest.py` → `python3 validation/validate.py` 通过 → 打标签 `vX.Y.Z`
 - 平台更新：见 `platforms/<platform>/update-guide.md`；初始化：见 `platforms/<platform>/init-guide.md` 与 `docs/getting-started.md`
 
